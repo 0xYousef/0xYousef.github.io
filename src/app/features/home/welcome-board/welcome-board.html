@@ -5,13 +5,15 @@
 
     <h2 class="role">{{ userInfo.title }}</h2>
     
-    <app-accounts [accounts]="accounts"></app-accounts>
-
+    <div class="social-media">
+      <app-accounts [accounts]="accounts"></app-accounts>
+    </div>
+    
 
 
     <div class="hero-buttons">
       <a
-         class="btn-primary">Hire Me</a>
+         class="btn-primary" (click)="send()">Hire Me</a>
       <a href="{{userInfo.cv}}" class="btn-outline" download>Download CV</a>
     </div>
 
@@ -21,12 +23,12 @@
         <p>Experiences</p>
       </div>
       <div class="stat-box">
-        <h3>8+</h3>
-        <p>Project done</p>
+        <h3>6+</h3>
+        <p>Projects</p>
       </div>
       <div class="stat-box">
-        <h3>80+</h3>
-        <p>Happy Clients</p>
+        <h3>10+</h3>
+        <p>Clients</p>
       </div>
     </div>
   </div>

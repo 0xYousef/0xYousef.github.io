@@ -1,22 +1,26 @@
 
 <div class="experience">
-<div
-    class="experience-item"
-    *ngFor="let experience of experiences"
-    (click)="showDetails(experience)"
-  >
-    <h3>{{ experience.title }}</h3>
-    <p class="company">
-      <a [href]="experience.company.link" target="_blank">
-        {{ experience.company.name }}
-      </a>
-    </p>
-    <p class="field">{{ experience.field }}</p>
-    <p class="short-desc">{{ experience.description }}</p>
-  </div>
 
+  @for (experience of experiences; track experience) {
+    <div class="experience-item" (click)="select(experience)">
+      <h3>{{ experience.title }}</h3>
+      <p class="company">
+        <a [href]="experience.company.link" target="_blank">
+          {{ experience.company.name }}
+        </a>
+      </p>
+      <p class="field">{{ experience.field }}</p>
+      <p class="short-desc">{{ experience.description }}</p>
+    </div>
+  }
+
+  <app-experience-dialog 
+        [details]="selectedExperience" 
+        (close)="closeDialog()"
+  />
+  
   <!-- POPUP DETAIL VIEW -->
-  <div class="popup" *ngIf="selectedExperience">
+  <!-- <div class="popup" *ngIf="selectedExperience">
     <div class="popup-content">
       <button class="close-btn" (click)="closePopup()">×</button>
 
@@ -51,10 +55,9 @@
           <strong>Employment Type:</strong> {{ selectedExperience.employmentType }}
         </p>
       </div>
-
       <div class="popup-description">
         <p>{{ selectedExperience.description }}</p>
       </div>
     </div>
-  </div>
+  </div> -->
 </div>

@@ -23,8 +23,9 @@
 
 .contact-form label {
   width: 45%;
-  min-width: 250px;
+  min-width: auto;
   flex: 1;
+
 }
 
 .contact-form input,
@@ -93,7 +94,6 @@
   box-shadow: 0 0 15px #f59d1a70;
 }
 
-/* Dialog Styles */
 .dialog-overlay {
   position: fixed;
   top: 0;
@@ -157,4 +157,11 @@
     width: 100%;
     max-width: 300px;
   }
+}
+@media (max-width: 500) {
+  .contact-form {
+    padding: 5px  ;
+  }
+  
+  
 }

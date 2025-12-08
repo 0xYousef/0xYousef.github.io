@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Social, UserInfo } from '../../../models/profileinfo.model';
 import { Accounts } from '../../../shared/accounts/accounts';
 import { MetaService } from '../../../services/meta.service';
+import { openMail } from '../../../utils/open_mail.util';
 
 @Component({
   selector: 'app-welcome-board',
@@ -17,5 +18,8 @@ export class WelcomeBoard {
   ngOnInit(): void {
     this.userInfo = this.meta.personalInformation
     this.accounts = this.meta.accounts
+  }
+  send(){
+    openMail()
   }
 }

@@ -8,15 +8,15 @@
 .top-header {
   position: sticky;
   top: 0;
-  z-index: 1000; /* Increase z-index */
+  z-index: 1000;
 }
 
 .main-content {
   flex: 1;
   background: #1a1a1a;
-  position: relative; /* Add this */
-  z-index: 1; /* Add this */
-  overflow-x: hidden; /* Prevent horizontal scroll */
+  position: relative;
+  z-index: 1; 
+  overflow-x: hidden;
 }
 
 

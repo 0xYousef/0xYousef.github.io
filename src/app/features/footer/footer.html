@@ -1,0 +1,22 @@
+<footer class="footer">
+  <div>
+    <app-accounts [accounts]="accounts"/>
+
+    <div class="contact-info">
+      <p>
+        <img [src]="'assets/icons/email.png'" alt="Email"/>
+        {{ userInfo.email }}
+      </p>
+      <p>
+        <img [src]="'assets/icons/phone.png'" alt="Phone"/>
+        {{ userInfo.phone }}
+      </p>
+    </div>
+  </div>
+
+  <div>
+    <p>
+      Product by <strong> Yousef Mohamed </strong> | Software Engineer
+    </p>
+  </div>
+</footer>

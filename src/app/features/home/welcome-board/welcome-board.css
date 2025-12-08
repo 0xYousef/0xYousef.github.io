@@ -6,17 +6,16 @@
   margin: 10px auto;
 }
 
-
 .hero-content {
   flex: 1;
   min-width: 320px;
-  align-items: flex-start;
   text-align: left;
 }
 
 .hero .intro {
   color: #aaa;
   font-size: 1rem;
+  padding-top: 20px;
 }
 
 .hero .name {
@@ -38,7 +37,6 @@
 }
 
 .btn-primary {
-  align-content: center;
   background: #f59d1a;
   color: #000;
   padding: 12px 35px;
@@ -79,10 +77,12 @@
   padding: 20px 30px;
   box-shadow: 0 0 20px #f59d1a20;
   width: fit-content;
+  justify-content: center;
 }
 
 .stat-box {
   text-align: center;
+  flex: 1;
 }
 
 .stat-box h3 {
@@ -94,21 +94,17 @@
 .stat-box p {
   color: #ccc;
   font-size: 1rem;
-
 }
 
-/* === RIGHT SIDE === */
 .hero-image {
   position: relative;
   flex: 1;
-  text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
+  transform: translateY(-40px);
 }
-.hero .intro {
-  padding-top: 20px;
-}
+
 .solid-circle {
   position: absolute;
   width: 430px;
@@ -116,13 +112,12 @@
   background: rgba(255, 255, 255, 0.35);
   border-radius: 50%;
   top: 50%;
-  left: 52.1%;
-  transform: translate(-50%, -38%);
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(50px);
   z-index: 1;
   box-shadow: 0 0 1900px 20px rgba(245, 157, 26, 0.3);
 }
 
-/* Your photo */
 .hero-image img {
   border-radius: 0 0 165px 180px;
   position: relative;
@@ -132,12 +127,13 @@
   filter: grayscale(100%);
   object-fit: cover;
 }
+
 .social-media {
   display: flex;
   justify-content: flex-start;
   align-items: center;
   gap: 15px;
-  margin: 20px 0 30px; 
+  margin: 20px 0 30px;
 }
 
 .hero-content .social-media img {
@@ -151,27 +147,31 @@
   transform: scale(1.15);
 }
 
+/* ===== Responsive ===== */
 
-
+/* Tablet */
 @media (max-width: 900px) {
   .hero {
     flex-direction: column-reverse;
     text-align: center;
   }
-  .hero-content{
-      text-align: center;
+
+  .hero-content {
+    text-align: center;
   }
+
   .solid-circle {
     width: 330px;
     height: 330px;
-    top: 54%;
-    left: 52.1%;
-    transform: translate(-50%, -40%);
   }
+
+  .hero .role {
+    font-size: 2.5rem;
+    font-weight: 500;
+  }
+
   .hero-image img {
-    position: relative;
     width: 290px;
-    height: auto;
   }
 
   .stats {
@@ -180,10 +180,46 @@
   }
 
   .social-media {
+    justify-content: center !important;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-image {
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .solid-circle {
+    width: 280px;
+    height: 280px;
+    transform: translate(-50%, -50%) translateY(38px);
+  }
+
+  .hero-image img {
+    width: 240px;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .stats {
+    margin-top: 20px;
     justify-content: center;
   }
 
-  .hero-buttons{
+  .hero-buttons {
     justify-content: center;
   }
 }

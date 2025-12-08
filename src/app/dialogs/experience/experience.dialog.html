@@ -1,0 +1,24 @@
+<app-shadow-layout [dialogData]="details" (close)="closeDialog()">
+
+    <div shadow-dialog>
+        <div class="popup-header">
+            <img [src]="'assets/images/' + details?.image" />
+            <div>
+                <h3>{{ details?.title }}</h3>
+                <a [href]="details?.company?.link" target="_blank">{{ details?.company?.name }}</a>
+            </div>
+        </div>
+
+        <div class="popup-details">
+            <p><strong>Field:</strong> {{ details?.field }}</p>
+            <p><strong>Duration:</strong> {{ details?.duration?.start }} - {{ details?.duration?.end }}</p>
+            <p><strong>Location:</strong> {{ details?.location }}</p>
+            <p><strong>Employment Type:</strong> {{ details?.employmentType }}</p>
+        </div>
+
+        <div class="popup-description">
+            <p>{{ details?.description }}</p>
+        </div>
+    </div>
+
+</app-shadow-layout>

@@ -10,7 +10,6 @@
       </label>
     </div>
 
-    <!-- Subject & Service -->
     <div class="form-row">
       <label>
         <input type="text" formControlName="subject" placeholder="Subject *" />
@@ -25,14 +24,12 @@
       </label>
     </div>
 
-    <!-- Message -->
     <div class="form-row">
       <label>
         <textarea formControlName="message" placeholder="Message *"></textarea>
       </label>
     </div>
 
-    <!-- Submit Button -->
     <div class="form-action">
       <button type="submit" [disabled]="sending">
         {{ sending ? 'Sending...' : 'Send' }}
@@ -40,7 +37,6 @@
     </div>
   </form>
 
-  <!-- Dialog Overlay -->
   <div *ngIf="showDialog" class="dialog-overlay">
     <div class="dialog-box">
       <p>{{ dialogMessage }}</p>

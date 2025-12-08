@@ -1,0 +1,17 @@
+<app-page-layout>
+
+    @if (isDisabled) {
+      <div class="overlay">
+        <div class="dialog-box">
+          <button class="close-btn" (click)="closeDialog()">×</button>
+          <ng-content select="[shadow-dialog]"></ng-content>
+        </div>
+      </div>
+    }
+  
+    <div class="content">
+        <ng-content></ng-content>
+    </div>
+  
+  </app-page-layout>
+  

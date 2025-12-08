@@ -126,7 +126,9 @@
   .section-title {
     font-size: 2rem;
   }
-
+  .about-right p{
+    padding: 0px 10px;
+  }
   .download-cv {
     font-size: 14px;
     padding: 10px 25px;
