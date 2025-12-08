@@ -32,6 +32,7 @@
   height: 3px;
   background-color: #ff9503;
   margin: 10px auto 0;
+  border-radius: 2px;
   transition: width 0.6s ease;
 }
 

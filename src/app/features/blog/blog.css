@@ -63,7 +63,6 @@
     color: #fff;
   }
   
-  /* 🔶 Title & Tags */
   .main-title {
     font-size: 36px;
     color: #fff;
@@ -114,7 +113,7 @@
     color: #f59d1a;
     font-size: 26px;
     margin-top: 30px;
-    scroll-margin-top: 100px; /* for smooth scroll offset */
+    scroll-margin-top: 100px;
   }
   
   .markdown-content p {
@@ -127,7 +126,7 @@
   }
   
   .markdown-content li {
-    margin-bottom: 8px;
+    margin-bottom: 15px;
   }
   
   .code-content {
@@ -263,16 +262,19 @@
     .blog-content {
       flex-direction: column;
       margin: 10px auto;
-      width: 100%;
-      font-size: 9px;
-  
+      width: 100%;  
     }
-  
+    .article-image {
+      width: 100%;
+      max-width: 100%;
+      display: block;
+      border-radius: 20px;
+    }
     .right-section {
       display: none;
     }
     .breadcrumb .project-title {
-      font-size: 10px;
+      font-size: 15px;
     }
     .main-title {
       font-size: 28px;
