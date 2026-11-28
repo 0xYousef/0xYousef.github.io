@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "api": "node server/dev.mjs"
+    "api": "node server/dev.mjs",
+    "deploy": "bash scripts/deploy-vercel.sh"
   },
   "prettier": {
     "printWidth": 100,

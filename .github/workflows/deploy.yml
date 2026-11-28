@@ -53,8 +53,7 @@ jobs:
         run: |
           npx --yes vercel@68.0.0 link --yes --project "$VERCEL_PROJECT" --token "$VERCEL_TOKEN" > /dev/null
           npx --yes vercel@68.0.0 deploy --prod --yes --token "$VERCEL_TOKEN" \
-            --env MONGO_URI="$MONGO_URI" \
-            --env ALLOWED_ORIGINS="$SITE_ORIGIN" > /dev/null
+            --env MONGO_URI="$MONGO_URI" > /dev/null
           echo "Deployed $VERCEL_PROJECT"
 
       - name: Check the API

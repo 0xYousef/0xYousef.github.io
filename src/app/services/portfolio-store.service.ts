@@ -7,7 +7,7 @@ import { BlogMeta } from '../models/blog.model';
 import { Service, Social, UserInfo } from '../models/profileinfo.model';
 import { faceIcon } from '../utils/read-assets.util';
 
-/** Shape of GET {apiUrl}/portfolio (server/lib/portfolio.mjs). */
+/** Shape of GET {apiUrl}/portfolio (server/api/_lib/portfolio.mjs). */
 export interface Portfolio {
   personal: UserInfo;
   accounts: Social[];
