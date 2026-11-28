@@ -6,6 +6,7 @@ name: Deploy portfolio
 # Repository secrets (Settings > Secrets and variables > Actions):
 #   VERCEL_TOKEN  Vercel access token (vercel.com/account/tokens)
 #   MONGO_URI     connection string of a READ-ONLY Atlas user
+# Both are optional: without them the API is not redeployed, only checked.
 # Secrets are never written to files or printed; GitHub masks them in logs.
 
 on:
@@ -30,6 +31,8 @@ jobs:
   api:
     name: Deploy API (Vercel)
     runs-on: ubuntu-latest
+    env:
+      HAS_SECRETS: ${{ secrets.VERCEL_TOKEN != '' && secrets.MONGO_URI != '' }}
     defaults:
       run:
         working-directory: server
@@ -40,13 +43,14 @@ jobs:
         with:
           node-version: '22.x'
 
+      # Without the secrets the API isn't redeployed (e.g. it was deployed with `vercel deploy`
+      # from server/); the check below still makes sure the live API works before the site ships.
       - name: Deploy to Vercel
+        if: ${{ env.HAS_SECRETS == 'true' }}
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           MONGO_URI: ${{ secrets.MONGO_URI }}
         run: |
-          test -n "$VERCEL_TOKEN" || { echo "::error::Add the VERCEL_TOKEN repository secret"; exit 1; }
-          test -n "$MONGO_URI" || { echo "::error::Add the MONGO_URI repository secret"; exit 1; }
           npx --yes vercel@68.0.0 link --yes --project "$VERCEL_PROJECT" --token "$VERCEL_TOKEN" > /dev/null
           npx --yes vercel@68.0.0 deploy --prod --yes --token "$VERCEL_TOKEN" \
             --env MONGO_URI="$MONGO_URI" \
