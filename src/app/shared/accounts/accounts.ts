@@ -1,15 +1,13 @@
 import { Component, Input } from '@angular/core';
 import { Social } from '../../models/profileinfo.model';
-import { readIcon } from '../../utils/read-assets.util';
+import { ImagePipe } from '../pipes/asset.pipe';
 
 @Component({
   selector: 'app-accounts',
-  imports: [],
+  imports: [ImagePipe],
   standalone: true,
   templateUrl: './accounts.html',
-  styleUrl: './accounts.css',
 })
 export class Accounts {
   @Input({required:true}) accounts !: Social[];
-  protected readonly readIcon = readIcon;
 }

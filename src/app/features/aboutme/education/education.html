@@ -1,34 +1,28 @@
-<div>
+<div class="mx-auto w-full max-w-[1000px]">
   @if (education) {
-    <div class="education-container">
-      <div class="education-left">
+    <div class="card flex flex-wrap items-center justify-center gap-10 p-8 max-[900px]:flex-col max-[900px]:text-center max-[600px]:p-5">
+      <div class="flex flex-1 justify-center">
         <img
-          [src]="readImage(education.image)"
-          alt="{{ education.image }}"
-          class="education-img"
+          [src]="education.image | image: 350"
+          alt="{{ education.university }}"
+          class="w-full max-w-[300px] rounded-2xl bg-white object-contain p-3 shadow-[0_0_40px_rgba(245,157,26,0.2)] max-[900px]:max-w-[220px]"
         />
       </div>
 
-      <div class="education-right">
-        <h3 class="edu-title">{{ education.university }}</h3>
-        <p class="edu-degree">{{ education.degree }}</p>
-        <p class="edu-faculty">Faculty of {{ education.faculty }}</p>
+      <div class="flex flex-[2] flex-col items-start justify-center text-left max-[900px]:items-center max-[900px]:text-center">
+        <span class="chip-brand">{{ education.duration.start }} - {{ education.duration.end }}</span>
+        <h4 class="mt-3 text-[26px] leading-tight font-bold text-fg max-[600px]:text-[22px]">{{ education.university }}</h4>
+        <p class="mt-1 text-[17px] text-accent">{{ education.degree }}</p>
+        <p class="text-[15px] text-muted-2">Faculty of {{ education.faculty }}</p>
 
-        <p class="edu-description">{{ education.description }}</p>
+        <p class="mt-4 text-[15px] leading-[1.7] text-muted">{{ education.description }}</p>
 
-        <div class="edu-skills">
-          <strong>Skills:</strong>
-          <ul class="skills-list">
-            @for (skill of education.skills; track skill.toLowerCase()) {
-              <li class="skill-item">{{ skill }}</li>
-            }
-          </ul>
-        </div>
-
-        <div class="edu-duration">
-          <strong>Duration:</strong>
-          {{ education.duration.start }} - {{ education.duration.end }}
-        </div>
+        <p class="eyebrow mt-6 mb-3">Skills</p>
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0 max-[900px]:justify-center">
+          @for (skill of education.skills; track skill.toLowerCase()) {
+            <li class="chip hover:border-brand/40 hover:text-fg">{{ skill }}</li>
+          }
+        </ul>
       </div>
     </div>
   }

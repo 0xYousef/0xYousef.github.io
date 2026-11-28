@@ -1,0 +1,88 @@
+<section
+  class="relative isolate flex min-h-[calc(100svh-80px)] flex-col items-center justify-center overflow-hidden px-4 pt-10 pb-36 text-center"
+  aria-labelledby="nf-title"
+>
+  <!-- Background: drifting glows + fading dot grid -->
+  <div
+    class="pointer-events-none absolute top-[10%] left-[15%] -z-10 size-[420px] rounded-full bg-brand/20 blur-[90px] motion-safe:animate-drift"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute right-[10%] bottom-[12%] -z-10 size-[360px] rounded-full bg-brand-deep/15 blur-[90px] motion-safe:animate-drift motion-safe:[animation-delay:-8s]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--dots)_1px,transparent_1px)] mask-[radial-gradient(closest-side_at_50%_45%,black,transparent)] bg-size-[22px_22px]"
+    aria-hidden="true"
+  ></div>
+
+  <!-- 4 [ring] 4 -->
+  <div
+    class="flex items-center gap-[clamp(0.5rem,2vw,1.5rem)] font-bold leading-none tracking-[-0.04em] text-fg select-none motion-safe:animate-rise"
+    aria-hidden="true"
+  >
+    <span class="text-[clamp(6rem,22vw,12rem)] motion-safe:animate-float">4</span>
+
+    <span
+      class="relative grid size-[clamp(6.5rem,22vw,11.5rem)] place-items-center motion-safe:animate-float motion-safe:[animation-delay:-1.5s]"
+    >
+      <!-- spinning brand ring, like the one around the home-page photo -->
+      <span
+        class="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#f59d1a,#ffc75f,#ff9503,rgba(245,157,26,0.05)_70%,#f59d1a)] motion-safe:animate-spin-slow"
+      ></span>
+      <span
+        class="absolute inset-[6px] rounded-full bg-[radial-gradient(circle_at_50%_35%,var(--plate-1),var(--plate-2))] shadow-[0_0_60px_rgba(245,157,26,0.35)]"
+      ></span>
+      <!-- lost little planet with orbiting moons -->
+      <span class="relative size-[28%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffc75f,#ce800c)] shadow-[0_0_30px_rgba(245,157,26,0.6)]"></span>
+      <span
+        class="absolute top-1/2 left-1/2 -mt-1.5 -ml-1.5 size-3 rounded-full bg-brand-light [--orbit-r:clamp(2.2rem,7vw,3.8rem)] motion-safe:animate-orbit"
+      ></span>
+      <span
+        class="absolute top-1/2 left-1/2 -mt-1 -ml-1 size-2 rounded-full bg-fg/60 [--orbit-r:clamp(1.6rem,5vw,2.7rem)] motion-safe:animate-orbit motion-safe:[animation-direction:reverse] motion-safe:[animation-duration:4.5s]"
+      ></span>
+    </span>
+
+    <span class="text-[clamp(6rem,22vw,12rem)] motion-safe:animate-float motion-safe:[animation-delay:-3s]">4</span>
+  </div>
+
+  <p class="eyebrow mt-10 motion-safe:animate-rise motion-safe:[animation-delay:120ms]">Error 404</p>
+  <h1
+    id="nf-title"
+    class="mt-2 text-[clamp(1.8rem,4.5vw,2.75rem)] font-bold text-fg motion-safe:animate-rise motion-safe:[animation-delay:180ms]"
+  >
+    This page drifted off the map
+  </h1>
+  <p
+    class="mt-3 max-w-[480px] text-[16px] leading-[1.7] text-muted motion-safe:animate-rise motion-safe:[animation-delay:240ms]"
+  >
+    There's nothing at
+    <code class="rounded-md border border-line bg-card px-1.5 py-0.5 font-mono text-[14px] break-all text-accent">{{ path }}</code>.
+    It may have moved, or the link has a typo.
+  </p>
+
+  <div
+    class="mt-8 flex flex-wrap justify-center gap-3 motion-safe:animate-rise motion-safe:[animation-delay:300ms] max-[480px]:w-full max-[480px]:max-w-[320px] max-[480px]:flex-col"
+  >
+    <a class="btn-primary no-underline" routerLink="/">Back to home</a>
+    <button class="btn-secondary cursor-pointer" type="button" (click)="goBack()">Go back</button>
+  </div>
+
+  <nav class="mt-8 motion-safe:animate-rise motion-safe:[animation-delay:360ms]" aria-label="Other pages">
+    <ul class="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            class="chip inline-flex items-center gap-1.5 no-underline transition-colors hover:border-brand hover:text-accent"
+            [routerLink]="link.path"
+          >
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path [attr.d]="link.icon" />
+            </svg>
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</section>

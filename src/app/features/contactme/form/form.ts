@@ -8,7 +8,6 @@ import { NgIf } from '@angular/common';
   standalone: true,
   imports: [ReactiveFormsModule, NgIf],
   templateUrl: './form.html',
-  styleUrls: ['./form.css'],
 })
 export class Form {
   contactForm: FormGroup;
@@ -23,7 +22,6 @@ export class Form {
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       subject: ['', Validators.required],
-      service: ['', Validators.required],
       message: ['', [Validators.required, Validators.minLength(10)]],
     });
   }
@@ -40,7 +38,6 @@ export class Form {
       from_name: this.contactForm.value.name,
       from_email: this.contactForm.value.email,
       subject: this.contactForm.value.subject,
-      service: this.contactForm.value.service,
       message: this.contactForm.value.message,
     };
 

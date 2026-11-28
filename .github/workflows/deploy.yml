@@ -1,58 +1,101 @@
-name: Deploy Angular Portfolio
+name: Deploy portfolio
+
+# Push to main (or click "Run workflow"): deploy the read-only API to Vercel, check it,
+# then build the site and publish it to GitHub Pages.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   VERCEL_TOKEN  Vercel access token (vercel.com/account/tokens)
+#   MONGO_URI     connection string of a READ-ONLY Atlas user
+# Secrets are never written to files or printed; GitHub masks them in logs.
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
 
+# Least privilege: jobs only read the repo; Pages publishing gets its own token below.
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  VERCEL_PROJECT: yousef-portfolio-api
+  API_URL: https://yousef-portfolio-api.vercel.app/api
+  SITE_ORIGIN: https://0xyousef.github.io
 
 jobs:
-  build-and-deploy:
+  api:
+    name: Deploy API (Vercel)
     runs-on: ubuntu-latest
-
+    defaults:
+      run:
+        working-directory: server
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22.x'
-          cache: 'npm'
 
-      - name: Install dependencies
+      - name: Deploy to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          MONGO_URI: ${{ secrets.MONGO_URI }}
         run: |
-          npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+          test -n "$VERCEL_TOKEN" || { echo "::error::Add the VERCEL_TOKEN repository secret"; exit 1; }
+          test -n "$MONGO_URI" || { echo "::error::Add the MONGO_URI repository secret"; exit 1; }
+          npx --yes vercel@68.0.0 link --yes --project "$VERCEL_PROJECT" --token "$VERCEL_TOKEN" > /dev/null
+          npx --yes vercel@68.0.0 deploy --prod --yes --token "$VERCEL_TOKEN" \
+            --env MONGO_URI="$MONGO_URI" \
+            --env ALLOWED_ORIGINS="$SITE_ORIGIN" > /dev/null
+          echo "Deployed $VERCEL_PROJECT"
 
-      - name: Install @emailjs/browser if missing
+      - name: Check the API
         run: |
-          if [ ! -d "node_modules/@emailjs/browser" ]; then
-            echo "Installing @emailjs/browser explicitly..."
-            npm install @emailjs/browser@^4.4.1 --save --legacy-peer-deps
-          else
-            echo "✓ @emailjs/browser already installed"
-          fi
+          code=$(curl -s -o body.json -w '%{http_code}' -H "Origin: $SITE_ORIGIN" "$API_URL/portfolio")
+          test "$code" = 200 || { echo "::error::$API_URL/portfolio returned $code"; exit 1; }
+          node -e "const d=require('./body.json'); if(!d.personal?.name||!d.posts?.length) process.exit(1); console.log('portfolio ok:', d.posts.length, 'posts')"
+          # Read-only: anything but GET is refused.
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API_URL/portfolio")" = 405
+          rm body.json
 
-      - name: List installed packages (debug)
-        run: |
-          echo "Checking node_modules/@emailjs:"
-          ls -la node_modules/@emailjs/ 2>/dev/null || echo "No @emailjs directory found"
-          echo "Checking for @emailjs/browser:"
-          test -d "node_modules/@emailjs/browser" && echo "✓ Found" || echo "✗ Not found"
+  site:
+    name: Build and publish site (GitHub Pages)
+    needs: api
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
 
-      - name: Build Angular app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
         run: npx ng build --configuration=production
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v4
+      # GitHub Pages serves 404.html for unknown paths. A copy of the app's index.html lets
+      # Angular route deep links like /about-me or /blogs/article/<id> on refresh.
+      - name: Add SPA fallback page
+        run: cp dist/YousefPortfolio/browser/index.html dist/YousefPortfolio/browser/404.html
 
-      - name: Upload artifact for Pages
-        uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist/JoPortfolio/browser
+          path: dist/YousefPortfolio/browser
 
-      - name: Deploy to GitHub Pages
+      - id: deploy
         uses: actions/deploy-pages@v4

@@ -1,44 +1,67 @@
 <app-page-layout>
-  <app-section-layout subtitle="Blogs">
+  <app-section-layout eyebrow="Library" title="All Posts">
     <div class="section-content">
-      <div class="blog-controls">
-        <div class="search-container">
-            <input
-                type="text"
-                class="search-input"
-                placeholder="Search blog..."
-                aria-label="Search blog"
-                [(ngModel)]="searchTerm"
-                (input)="filterBlogs()"
+      <div
+        class="card sticky top-24 z-100 mx-auto mb-6 flex w-full max-w-[860px] flex-wrap items-center justify-center gap-3 bg-page/70 p-3 backdrop-blur-md max-[768px]:flex-col max-[768px]:items-stretch"
+      >
+        <div
+          class="relative w-full min-w-[200px] flex-1"
+        >
+          <svg class="pointer-events-none absolute top-1/2 left-[15px] size-[18px] -translate-y-1/2 text-accent " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input
+            type="search"
+            class="form-field py-3 pr-[70px] pl-[44px] [&::-webkit-search-cancel-button]:hidden"
+            placeholder="Search by title, tag or topic..."
+            aria-label="Search blog"
+            [ngModel]="searchTerm"
+            (ngModelChange)="searchTerm = $event; filterBlogs()"
+            (keydown.escape)="clearSearch()"
+          />
+          @if (searchTerm) {
+            <button
+              class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md px-2 py-1 font-sans text-[13px] text-muted hover:bg-fg/10 hover:text-fg "
+              type="button"
+              (click)="clearSearch()"
             >
+              Clear
+            </button>
+          }
         </div>
 
-        <div class="filter-dropdown">
-            <select
-                class="filter-select"
-                [(ngModel)]="activeFilter"
-                (change)="filterBlogs()"
-                aria-label="Filter by category"
-            >
-                @for (cat of filters; track $index) {
-                    <option [value]="cat">{{ cat }}</option>
-                }
-            </select>
+        <div class="relative min-w-[200px] max-[768px]:min-w-full">
+          <select
+            class="form-field bg-select-arrow cursor-pointer appearance-none py-3 pr-11 [&>option]:bg-elev"
+            [ngModel]="activeFilter"
+            (ngModelChange)="activeFilter = $event; filterBlogs()"
+            aria-label="Filter by category"
+          >
+            @for (cat of filters; track $index) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
         </div>
-    </div>
-      <div class="blog-list-page">
-        <div class="blog-grid">
+      </div>
+      <p class="mb-6 text-[14px] text-subtle" aria-live="polite">
+        {{ filteredBlogs.length }} {{ filteredBlogs.length === 1 ? 'post' : 'posts' }}
+        @if (searchTerm.trim()) {
+          matching "<span class="text-accent">{{ searchTerm.trim() }}</span>"
+        }
+      </p>
+      <div>
+        <div
+          class="mx-auto grid w-full max-w-[1400px] grid-cols-[repeat(4,minmax(280px,320px))] items-start justify-center gap-6 px-[6%] py-2.5 *:w-full *:min-w-0 max-[1400px]:grid-cols-3 max-[1024px]:grid-cols-2 max-[768px]:grid-cols-1"
+        >
           @if (filteredBlogs.length > 0) {
             @for (blog of filteredBlogs; track blog.id) {
               <app-cards [blog]="blog" />
             }
           } @else {
-            <div class="no-blogs">
-              <p>No Blogs found for this category</p>
+            <div class="card col-span-full p-10 text-center">
+              <p class="text-[18px] text-fg">No posts found</p>
+              <p class="mt-2 text-[14px] text-subtle">Try another word, or clear the search and filter.</p>
             </div>
           }
         </div>
-        
       </div>
     </div>
   </app-section-layout>

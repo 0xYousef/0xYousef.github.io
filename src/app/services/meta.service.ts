@@ -1,22 +1,22 @@
-import { Injectable } from "@angular/core";
-import { Service, Social, UserInfo } from "../models/profileinfo.model";
-import ACCOUNTS_DATA from "../../assets/db/accounts.json";
-import USER_DATA from "../../assets/db/personal_data.json";
-import SERVICES_DATA from "../../assets/db/services.json";
+import { Injectable, inject } from '@angular/core';
+import { Service, Social, UserInfo } from '../models/profileinfo.model';
+import { PortfolioStore } from './portfolio-store.service';
 
 @Injectable({
-    providedIn: 'root'
-  })
+  providedIn: 'root',
+})
 export class MetaService {
+  private readonly store = inject(PortfolioStore);
+
   get accounts(): Social[] {
-    return ACCOUNTS_DATA as Social[];
+    return this.store.data.accounts;
   }
 
   get personalInformation(): UserInfo {
-    return USER_DATA as UserInfo;
+    return this.store.data.personal;
   }
 
   get services(): Service[] {
-    return SERVICES_DATA as Service[];
+    return this.store.data.services;
   }
 }

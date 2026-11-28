@@ -1,26 +1,20 @@
-import { Component, EventEmitter, Output } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { openMail } from '../../utils/open_mail.util';
+import { Component, HostListener, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Brand } from '../../shared/brand/brand';
+import { ThemeToggle } from '../../shared/theme-toggle/theme-toggle';
 
+/** Slim top bar: logo + Hire Me. Page navigation lives in the bottom dock (app-dock). */
 @Component({
   selector: 'app-header',
-  imports: [RouterModule],
+  imports: [RouterLink, Brand, ThemeToggle],
   templateUrl: './header.html',
-  styleUrl: './header.css',
 })
 export class Header {
-menuOpen = false;
+  /** True once the page is scrolled, so the bar turns solid. */
+  readonly scrolled = signal(false);
 
-  hiring(): void {
-    openMail()
-    alert('Thanks for your interest!');
-
-  }
-  toggleMenu() {
-    this.menuOpen = !this.menuOpen;
-  }
-
-  closeMenu() {
-    this.menuOpen = false;
+  @HostListener('window:scroll')
+  protected onScroll(): void {
+    this.scrolled.set(window.scrollY > 8);
   }
 }

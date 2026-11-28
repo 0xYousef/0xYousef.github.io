@@ -1,14 +1,12 @@
 import { Component, Input } from '@angular/core';
-import { readImage } from '../../../utils/read-assets.util';
 import { Education } from '../../../models/aboutme.model';
+import { ImagePipe } from '../../../shared/pipes/asset.pipe';
 
 @Component({
   selector: 'app-education',
-  imports: [],
+  imports: [ImagePipe],
   templateUrl: './education.html',
-  styleUrl: './education.css',
 })
 export class EducationComponent {
   @Input({required:true}) education!: Education;
-  protected readonly readImage = readImage;
 }

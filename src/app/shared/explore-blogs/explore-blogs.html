@@ -1,25 +1,36 @@
-<section class="category-blogs">
-  <div class="categories-grid">
-
-    <div class="category-card" (click)="selectedType('project')">
-      <div class="category-bg">PROJECTS</div>
-      <div class="category-overlay">
-        <p>Discover innovative projects built with modern technologies.</p>
-      </div>
-    </div>
-
-    <div class="category-card" (click)="selectedType('article')">
-      <div class="category-bg">ARTICLES</div>
-      <div class="category-overlay">
-        <p>Read technical articles and blogs on development topics.</p>
-      </div>
-    </div>
-
+<section>
+  <div
+    class="mx-auto mt-2 grid max-w-[1000px] grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6 max-[768px]:grid-cols-1"
+  >
+    @for (category of categories; track category.type) {
+      <button
+        class="card card-hover group relative h-60 cursor-pointer overflow-hidden p-0 text-center max-[768px]:h-[220px] max-[480px]:h-[200px]"
+        type="button"
+        (click)="selectedType(category.type)"
+      >
+        <span
+          class="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side_at_50%_40%,rgba(245,157,26,0.16),transparent)] opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="pointer-events-none absolute inset-0 flex items-center justify-center pb-10 font-sans text-[3.6rem] font-black tracking-[-1px] text-fg/[0.07] uppercase transition-colors duration-300 select-none group-hover:text-brand/25 max-[768px]:text-[3rem] max-[480px]:text-[2.4rem]"
+          aria-hidden="true"
+        >
+          {{ category.label }}
+        </span>
+        <span class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-6 pb-7">
+          <span class="eyebrow">{{ category.label }}</span>
+          <span class="max-w-[260px] font-sans text-[0.95rem] leading-normal text-fg-3 max-[480px]:text-[0.85rem]">
+            {{ category.description }}
+          </span>
+        </span>
+      </button>
+    }
   </div>
 
-  <div style="margin-top: 40px;">
-    <button class="all-btn" (click)="selectedType('all')">
-      All Projects & Blogs
+  <div class="mt-10 max-[480px]:px-4">
+    <button class="btn-secondary max-[480px]:w-full" type="button" (click)="selectedType('all')">
+      Browse all posts
     </button>
   </div>
 </section>

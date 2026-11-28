@@ -1,34 +1,30 @@
-import { Injectable } from "@angular/core";
-import EXPERINCES_DATA from "../../assets/db/experiences.json"
-import EDUCATION_DATA from "../../assets/db/education.json"
-import SKILLS_DATA from "../../assets/db/skills.json"
-import VOLUNTEERS_DATA from "../../assets/db/volunteers.json"
-import CERTIFICATES_DATA from "../../assets/db/certificates.json"
-import { Experience, Education, Skill, Certification, Volunteer } from "../models/aboutme.model";
-
+import { Injectable, inject } from '@angular/core';
+import { Experience, Education, Skill, Certification, Volunteer } from '../models/aboutme.model';
+import { PortfolioStore } from './portfolio-store.service';
 
 @Injectable({
-    providedIn: 'root'
-  })
-export class AboutService{
-    
-    get getExperience(): Experience[] {
-        return EXPERINCES_DATA as Experience[]
-    }
+  providedIn: 'root',
+})
+export class AboutService {
+  private readonly store = inject(PortfolioStore);
 
-    get getEducation(): Education {
-        return EDUCATION_DATA as Education
-    }
+  get getExperience(): Experience[] {
+    return this.store.data.experiences;
+  }
 
-    get getSkills(): Skill[] {
-        return SKILLS_DATA as Skill[]
-    }
+  get getEducation(): Education {
+    return this.store.data.education;
+  }
 
-    get getcertifactes():Certification[]{
-        return CERTIFICATES_DATA as Certification[]
-    }
+  get getSkills(): Skill[] {
+    return this.store.data.skills;
+  }
 
-    get getVolunteers():Volunteer[]{
-        return VOLUNTEERS_DATA as Volunteer[]
-    }
+  get getcertifactes(): Certification[] {
+    return this.store.data.certificates;
+  }
+
+  get getVolunteers(): Volunteer[] {
+    return this.store.data.volunteers;
+  }
 }

@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-api",
+  "private": true,
+  "type": "module",
+  "description": "Read-only API that serves the portfolio from MongoDB Atlas. Deploy this folder to Vercel.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mongodb": "^6.20.0"
+  }
+}

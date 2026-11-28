@@ -1,17 +1,20 @@
-<nav class="nav">
-  <div class="menu-icon" (click)="toggleMenu()">☰</div>
+<a
+  href="#main"
+  class="sr-only rounded-lg bg-brand px-4 py-2 font-semibold text-black focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1100]"
+  >Skip to content</a
+>
 
-  <div class="logo" routerLink="/">YOUSEF MOHAMED</div>
-
-  <div class="nav-links" [class.active]="menuOpen">
-    <a class="nav-item" routerLink="/" routerLinkActive="active" (click)="closeMenu()" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-    <a class="nav-item" routerLink="/about-me" (click)="closeMenu()" routerLinkActive="active">About Me</a>
-    <a class="nav-item" routerLink="/services" (click)="closeMenu()" routerLinkActive="active">Services</a>
-    <a class="nav-item" routerLink="/blogs" (click)="closeMenu()" routerLinkActive="active">Blogs</a>
-    <a class="nav-item" routerLink="/contact-me" (click)="closeMenu()" routerLinkActive="active">Contact Me</a>
+<div
+  class="relative flex h-[72px] items-center justify-between gap-6 border-b px-[50px] text-fg transition-[background-color,border-color,box-shadow] duration-300 max-[1200px]:px-5 max-[480px]:gap-2 max-[480px]:px-3.5"
+  [class]="
+    scrolled()
+      ? 'border-line bg-card/85 shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-md'
+      : 'border-transparent bg-page/70 backdrop-blur-sm'
+  "
+>
+  <app-brand class="shrink-0" />
+  <div class="flex shrink-0 items-center gap-3 max-[480px]:gap-2">
+    <app-theme-toggle />
+    <a routerLink="/contact-me" class="btn-primary btn-sm max-[480px]:px-3">Hire Me</a>
   </div>
-
-  <div>
-    <button (click)="hiring()" class="hiring-btn">Hire Me</button>
-  </div>
-</nav>
+</div>

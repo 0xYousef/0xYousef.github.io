@@ -40,7 +40,6 @@ export interface Experience {
 export interface Skill {
   title: string;
   icon: string;
-  progress: number;
 }
 export interface Volunteer {
   title: string;

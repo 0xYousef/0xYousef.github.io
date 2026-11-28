@@ -1,16 +1,23 @@
 <div>
-  <div class="services-container">
+  <div
+    class="mx-auto grid w-full max-w-[1100px] grid-cols-[repeat(auto-fit,minmax(280px,1fr))] justify-items-center gap-6 max-[768px]:grid-cols-1 max-[768px]:gap-5"
+  >
     @for (service of services; track service.name) {
-      <div class="service-box">
-        <div class="service-icon">
-          <img [src]="'assets/icons/'+service.image" [alt]="service.image" />
+      <article
+        class="card card-hover group flex w-full max-w-[360px] flex-col items-center px-8 py-10 text-center max-[768px]:max-w-[90%] max-[480px]:px-5 max-[480px]:py-8"
+      >
+        <div
+          class="mb-6 flex size-24 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 transition-transform duration-300 group-hover:scale-105 max-[480px]:size-20"
+        >
+          <img class="size-14 object-contain max-[480px]:size-12" [src]="service.image | image: 80" [alt]="" />
         </div>
-
-        <div class="service-content">
-          <h3>{{ service.name }}</h3>
-          <p>{{ service.description }}</p>
-        </div>
-      </div>
+        <h3 class="mb-3 text-[1.3rem] leading-snug font-bold text-fg transition-colors group-hover:text-accent max-[480px]:text-[1.15rem]">
+          {{ service.name }}
+        </h3>
+        <p class="max-w-[280px] text-[0.95rem] leading-[1.7] text-muted max-[480px]:text-[0.9rem]">
+          {{ service.description }}
+        </p>
+      </article>
     }
   </div>
 </div>

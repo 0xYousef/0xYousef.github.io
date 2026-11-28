@@ -1,13 +1,15 @@
-<div class="page-container">
-  <header class="top-header">
+<div class="flex min-h-screen flex-col">
+  <header class="top-bar sticky top-0 z-1000">
     <app-header></app-header>
   </header>
 
-  <main class="main-content">
-    <router-outlet/>
+  <main id="main" tabindex="-1" class="relative z-1 flex-1 overflow-x-hidden bg-surface outline-none">
+    <router-outlet />
   </main>
 
-  <footer class="bottom-footer">
-    <app-footer ></app-footer>
-  </footer>
+  <app-footer />
 </div>
+
+<app-dock />
+
+<app-site-search />

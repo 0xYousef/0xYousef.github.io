@@ -1,64 +1,37 @@
-import { Injectable } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
-import { BehaviorSubject, Observable, of } from "rxjs";
-import { catchError, map } from "rxjs/operators";
-import BLOGS_META from "../../assets/db/blogs.json";
-import { Blog, BlogMeta, Content } from "../models/blog.model";
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
+import { Blog, BlogMeta, Content } from '../models/blog.model';
+import { PortfolioStore } from './portfolio-store.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BlogsService {
+  private readonly http = inject(HttpClient);
+  private readonly store = inject(PortfolioStore);
 
-
-  private blogs: BlogMeta[] = BLOGS_META as BlogMeta[];
-
-  
-  private typeSubject = new BehaviorSubject<string>('all');
-  readonly type$ = this.typeSubject.asObservable();
-
-  constructor(private http: HttpClient) {}
-
+  /** Post list from MongoDB (loaded with the rest of the portfolio). */
   get posts(): BlogMeta[] {
-    return this.blogs;
+    return this.store.data.posts;
   }
 
-  
-  setType(type: string): void {
-    this.typeSubject.next(type);
+  getPostMetaById(id: string): BlogMeta | undefined {
+    return this.posts.find((b) => b.id === String(id));
   }
 
-  
-  getCurrentType(): string {
-    return this.typeSubject.getValue();
-  }
-
- 
-  blogsByType(type: string): BlogMeta[] {
-    if (type === 'all') return this.blogs;
-    return this.blogs.filter(b => b.postType === type);
-  }
-
-  
-  getPostMetaById(id: number): BlogMeta | undefined {
-    return this.blogs.find(b => b.id === id);
-  }
-
-  
-  get getPostById(): (id: number) => Observable<Blog | undefined> {
-    return (id: number): Observable<Blog | undefined> => {
-      const meta = this.getPostMetaById(id);
-      if (!meta) return of(undefined);
-
-      const url = `assets/db/blogs/${meta.file}`;
-
-      return this.http.get<Content>(url).pipe(
-        map((content: Content) => ({ meta, content } as Blog)),
-        catchError((error) => {
-          console.error("Blog file not found or failed to load:", meta.file, error);
-          return of(undefined);
-        })
-      );
-    };
+  /** A post with its body, fetched from the API; undefined if missing or unreachable. */
+  getPostById(id: string): Observable<Blog | undefined> {
+    const meta = this.getPostMetaById(id);
+    if (!meta) return of(undefined);
+    return this.http.get<Content>(`${environment.apiUrl}/posts/${encodeURIComponent(meta.id)}`).pipe(
+      map((content) => ({ meta, content }) as Blog),
+      catchError((error) => {
+        console.error('Could not load post', meta.id, error);
+        return of(undefined);
+      }),
+    );
   }
 }

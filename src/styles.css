@@ -1,32 +1,488 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import 'tailwindcss';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Theme tokens. Dark is the default look; light applies when the visitor's
+   system prefers it (and no choice was made), or when <html data-theme="light">.
+   The theme toggle in the top bar sets data-theme and remembers the choice.
+   ───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --footer-tone: #060607; /* footer: a step apart from the page in each theme */
 }
-html {
-  scroll-behavior: smooth;
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --footer-tone: #e6ddd0;
+  }
+}
+:root[data-theme='light'] {
+  --footer-tone: #e6ddd0;
 }
 
-body {
-  background: #000000;
-  color: #fff;
-  font-family: 'Ubuntu', sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: #f59d1a;
-  letter-spacing: 1px;
-  cursor: pointer;
+:root {
+  color-scheme: dark;
+  /* Surfaces, from back to front. Each layer is a visible step lighter. */
+  --page: #0b0b0c; /* base sections */
+  --band: #121214; /* every other section */
+  --surface: #0b0b0c; /* behind sections */
+  --card: #18181b; /* cards, panels */
+  --card-2: #202024; /* card hover */
+  --elev: #161618; /* dialogs, menus */
+  --elev-2: #111113; /* dock, code blocks */
+  --line: rgba(255, 255, 255, 0.09); /* borders */
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.35);
+  /* Text */
+  --fg: #ffffff;
+  --fg-2: #dddddd;
+  --fg-3: #cccccc;
+  --fg-4: #bbbbbb;
+  --muted: #aaaaaa;
+  --muted-2: #999999;
+  --subtle: #888888;
+  --faint: #777777;
+  --faint-2: #555555;
+  --accent: #f59d1a; /* orange used for text */
+  --accent-soft: #ffb74d;
+  --code: #ffc75f;
+  /* Decoration */
+  --plate-1: #3a3a3a; /* photo backdrop gradient */
+  --plate-2: #161616;
+  --dots: rgba(255, 255, 255, 0.07);
+  --glow: rgba(245, 157, 26, 0.18);
 }
 
-.logo:hover {
-  color: #ffc75f;
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --page: #f7f4ef;
+    --band: #eee7dd;
+    --surface: #f7f4ef;
+    --card: #ffffff;
+    --card-2: #fffcf7;
+    --elev: #ffffff;
+    --elev-2: #ffffff;
+    --line: rgba(70, 50, 25, 0.13);
+    --shadow-card: 0 1px 2px rgba(70, 50, 25, 0.06), 0 12px 32px rgba(70, 50, 25, 0.08);
+    --fg: #17130e;
+    --fg-2: #2b251e;
+    --fg-3: #3b342b;
+    --fg-4: #4a4238;
+    --muted: #5c544a;
+    --muted-2: #685f54;
+    --subtle: #73695d;
+    --faint: #6b6155;
+    --faint-2: #a39a8e;
+    --accent: #a35600;
+    --accent-soft: #8f4b00;
+    --code: #9a5200;
+    --plate-1: #efe9e1;
+    --plate-2: #d9d0c4;
+    --dots: rgba(70, 50, 25, 0.1);
+    --glow: rgba(245, 157, 26, 0.2);
+  }
 }
-.section-content {
-    width: 100%;
-    padding: 10px 10%;
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #f7f4ef;
+  --band: #eee7dd;
+  --surface: #f7f4ef;
+  --card: #ffffff;
+  --card-2: #fffcf7;
+  --elev: #ffffff;
+  --elev-2: #ffffff;
+  --line: rgba(70, 50, 25, 0.13);
+  --shadow-card: 0 1px 2px rgba(70, 50, 25, 0.06), 0 12px 32px rgba(70, 50, 25, 0.08);
+  --fg: #17130e;
+  --fg-2: #2b251e;
+  --fg-3: #3b342b;
+  --fg-4: #4a4238;
+  --muted: #5c544a;
+  --muted-2: #685f54;
+  --subtle: #73695d;
+  --faint: #6b6155;
+  --faint-2: #a39a8e;
+  --accent: #a35600;
+  --accent-soft: #8f4b00;
+  --code: #9a5200;
+  --plate-1: #efe9e1;
+  --plate-2: #d9d0c4;
+  --dots: rgba(70, 50, 25, 0.1);
+  --glow: rgba(245, 157, 26, 0.2);
 }
+
+@theme inline {
+  --color-page: var(--page);
+  --color-band: var(--band);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-footer: var(--footer-tone);
+  --color-line: var(--line);
+  --color-elev: var(--elev);
+  --color-elev-2: var(--elev-2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-faint-2: var(--faint-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-code: var(--code);
+  --color-plate-1: var(--plate-1);
+  --color-plate-2: var(--plate-2);
+}
+
+@theme {
+  --font-sans: 'Ubuntu', sans-serif;
+
+  --color-brand: #f59d1a;
+  --color-brand-light: #ffc75f;
+  --color-brand-soft: #ffb74d;
+  --color-brand-deep: #ff9503;
+  --color-brand-dark: #ce800c;
+
+  --animate-slide-down: slide-down 0.3s ease;
+  --animate-move-border: move-border 4s linear infinite;
+  --animate-slide-icons: slide-icons 40s linear infinite;
+  --animate-fade-in: fade-in 0.3s ease;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-dock-in: dock-in 0.8s cubic-bezier(0.34, 1.3, 0.64, 1) 0.3s both;
+
+  @keyframes dock-in {
+    from {
+      opacity: 0;
+      transform: translateY(140%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  --animate-spin-slow: spin-slow 14s linear infinite;
+  --animate-ping-soft: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  /* 404 page */
+  --animate-float: float 4.5s ease-in-out infinite;
+  --animate-orbit: orbit 7s linear infinite;
+  --animate-drift: drift 16s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes orbit {
+    from {
+      transform: rotate(0deg) translateX(var(--orbit-r, 90px)) rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg) translateX(var(--orbit-r, 90px)) rotate(-360deg);
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(6%, -8%) scale(1.08);
+    }
+    66% {
+      transform: translate(-6%, 6%) scale(0.95);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes ping-soft {
+    75%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+  --animate-slide-up: slide-up 0.3s ease;
+
+  @keyframes slide-icons {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes move-border {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    line-height: normal;
+  }
+
+  /* Keep browser defaults that Tailwind's preflight strips, so existing markup renders the same. */
+  h1, h2, h3, h4, h5, h6 {
+    font-size: revert;
+    font-weight: revert;
+  }
+  ol, ul {
+    list-style: revert;
+  }
+  a {
+    color: revert;
+    text-decoration: revert;
+  }
+  img {
+    display: revert;
+    vertical-align: revert;
+  }
+  /* Form controls keep the browser's own font and placeholder colour, as before the migration.
+     Delete this rule to have them use Ubuntu like the rest of the site. */
+  button, input, select, textarea {
+    font-family: revert;
+    line-height: revert;
+  }
+  ::placeholder {
+    color: revert;
+  }
+
+  body {
+    @apply flex min-h-screen flex-col bg-page font-sans text-fg;
+  }
+}
+
+@layer components {
+  .section-content {
+    @apply w-full px-[10%] py-2.5;
+  }
+}
+
+/* Orange chevron for custom-styled <select> elements. */
+@utility bg-select-arrow {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%23f59d1a' height='24' width='24' viewBox='0 0 24 24'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 20px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design kit: the shared look every page uses (see the welcome section).
+   Layouts differ per page; these keep the feel consistent.
+   ───────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Orange spotlight + fading dot grid behind a section. Needs a positioned parent: add `relative isolate`. */
+  .spotlight::before,
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .spotlight::before {
+    background: radial-gradient(closest-side at 50% 30%, var(--glow), transparent);
+  }
+  .spotlight::after {
+    background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(closest-side at 50% 40%, black, transparent);
+  }
+
+  /* Small orange label above a heading ("HI, I'M", "EXPERIENCE"). */
+  .eyebrow {
+    @apply text-[13px] font-medium tracking-[3px] text-accent uppercase;
+  }
+
+  /* Card surface: dark glass, thin border, orange glow on hover. */
+  .card {
+    @apply rounded-2xl border border-line bg-card shadow-(--shadow-card) transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-brand/45 hover:bg-card-2 hover:shadow-[0_16px_40px_rgba(245,157,26,0.16)];
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-7 py-3 font-sans text-[15px] font-semibold no-underline transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 bg-brand text-black shadow-[0_8px_30px_rgba(245,157,26,0.3)] hover:-translate-y-0.5 hover:bg-brand-light hover:shadow-[0_12px_36px_rgba(245,157,26,0.45)];
+  }
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-7 py-3 font-sans text-[15px] font-semibold no-underline transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 border border-fg/20 bg-transparent text-fg hover:-translate-y-0.5 hover:border-brand hover:text-accent;
+  }
+  .btn-sm {
+    @apply rounded-lg px-4 py-2 text-[13px];
+  }
+
+  /* Pill tag */
+  .chip {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-[13px] whitespace-nowrap transition-colors duration-300 border-fg/10 bg-fg/5 text-fg-3;
+  }
+  .chip-brand {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-[13px] whitespace-nowrap transition-colors duration-300 border-brand/30 bg-brand/10 text-accent;
+  }
+
+  /* Inputs, selects and textareas */
+  .form-field {
+    @apply w-full rounded-xl border border-fg/10 bg-fg/[0.04] px-5 py-4 font-sans text-[16px] text-fg outline-none transition-all duration-300 placeholder:text-faint focus:border-brand focus:bg-fg/[0.06] focus:shadow-[0_0_0_4px_rgba(245,157,26,0.12)];
+  }
+
+  /* Scroll-reveal (see RevealDirective). Hidden only when motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    [appReveal]:not(.is-revealed) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    [appReveal] {
+      transition:
+        opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Page transitions (View Transitions API, enabled in app.config.ts).
+   The page crossfades and glides; the dock and top bar stay put.
+   ───────────────────────────────────────────────────────────────────────────── */
+.dock {
+  view-transition-name: dock;
+}
+.top-bar {
+  view-transition-name: top-bar;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.99);
+    filter: blur(4px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+    filter: blur(4px);
+  }
+}
+
+/* Theme switch: the new theme spreads as a circle from the toggle button (ThemeService). */
+html.theme-switch .dock,
+html.theme-switch .top-bar {
+  view-transition-name: none;
+}
+html.theme-switch::view-transition-old(root) {
+  animation: none;
+}
+html.theme-switch::view-transition-new(root) {
+  /* Fast start, soft landing: the circle is already big after ~150ms. */
+  animation: theme-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* While the theme switches, every other colour transition is off, so the new theme
+   is fully drawn the instant the circle uncovers it (no muddy half-faded colours). */
+html.theme-switch *:not(app-theme-toggle svg),
+html.theme-switch *::before,
+html.theme-switch *::after {
+  transition: none !important;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--tx, 50%) var(--ty, 0));
+  }
+  to {
+    clip-path: circle(var(--tr, 150%) at var(--tx, 50%) var(--ty, 0));
+  }
+}
+
+/* White single-colour icon images (social, email, phone) turn dark in the light theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .icon-mono {
+    filter: invert(1);
+  }
+}
+:root[data-theme='light'] .icon-mono {
+  filter: invert(1);
+}
+
+/* Every other section sits on a slightly different tone, so the page has rhythm. */
+app-section-layout:nth-of-type(even) > section {
+  background-color: var(--band);
+}
+

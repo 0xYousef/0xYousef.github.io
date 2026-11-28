@@ -9,7 +9,7 @@ export class Navigator {
     this.router.navigate(['blogs', category]);
   }
 
-  goToBlog(category: string, id: number): void {
+  goToBlog(category: string, id: string): void {
     this.router.navigate(['blogs', category, id]);
   }
 }

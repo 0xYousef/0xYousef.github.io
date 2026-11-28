@@ -20,5 +20,6 @@ export const routes: Routes = [
     ],
   },
   { path: 'contact-me', component: Contactme },
-  { path: '**', redirectTo: '' },
+  // Loaded only when needed, so it adds nothing to the first page load.
+  { path: '**', loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound) },
 ];

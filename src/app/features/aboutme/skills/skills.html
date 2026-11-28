@@ -1,26 +1,34 @@
-
-<div class="skills">
-<div class="skills-container" >
-    @for (skill of skills; track skill.title){
-    <div>
-    <img [src]="'assets/icons/'+skill.icon" alt="{{skill.icon}}" class="skill-icon">
-    <div class="skill-name">{{skill.title}}</div>
-    <div class="bar">
-        <div class="progress" [style.--progress.%]="skill.progress"></div>
-    </div>
-    <div class="percent">{{skill.progress}}%</div>
-    </div>
+<div class="mx-auto w-full max-w-[1000px]">
+  <ul
+    class="m-0 grid list-none grid-cols-5 gap-4 p-0 max-[900px]:grid-cols-4 max-[700px]:grid-cols-3 max-[480px]:grid-cols-2 max-[480px]:gap-3"
+    aria-label="Skills and tools"
+  >
+    @for (skill of skills; track skill.title) {
+      <li class="card card-hover group flex flex-col items-center gap-3 px-4 py-6 text-center">
+        <span
+          class="flex size-16 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 motion-reduce:transition-none"
+        >
+          <img [src]="skill.icon | image: 80" alt="" class="size-10 object-contain" loading="lazy" />
+        </span>
+        <span class="text-[15px] leading-snug font-semibold text-fg">{{ skill.title }}</span>
+      </li>
     }
+  </ul>
 
-</div>
-
-<div class="skills-slider">
-    <div class="skills-track" >
-    @if (skills.length>0) {
-        @for (skill of sliderIcons; track $index){
-        <img [src]="'assets/icons/'+skill.icon" alt="{{skill.icon}}"/>
+  <div
+    class="mt-14 overflow-hidden whitespace-nowrap mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+    aria-hidden="true"
+  >
+    <div class="inline-flex motion-safe:animate-slide-icons">
+      @if (skills.length > 0) {
+        @for (skill of sliderIcons; track $index) {
+          <img
+            class="mx-7 size-14 opacity-70 grayscale transition-all duration-300 hover:scale-110 hover:opacity-100 hover:grayscale-0"
+            [src]="skill.icon | image: 80"
+            alt=""
+          />
         }
-    }
+      }
     </div>
-</div>
+  </div>
 </div>

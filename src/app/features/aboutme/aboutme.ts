@@ -13,7 +13,6 @@ import { AboutService } from "../../services/aboutme.service";
   selector: 'app-aboutme',
   imports: [PageLayout, Certifications, Profile, SectionLayout, Volunteers, Skills, Experiences, Experiences, EducationComponent],
   templateUrl: './aboutme.html',
-  styleUrl: './aboutme.css',
 })
 export class Aboutme {
   private aboutService = inject(AboutService);
