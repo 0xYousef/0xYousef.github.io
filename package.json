@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "cloudinary:upload": "node scripts/cloudinary-upload.mjs"
+    "cloudinary:upload": "node scripts/cloudinary-upload.mjs",
+    "data:sync": "node scripts/mongo-sync.mjs"
   },
   "prettier": {
     "printWidth": 100,
@@ -47,6 +48,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "mongodb": "^6.22.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.2"

@@ -1,32 +1,19 @@
-<div class="mx-auto w-full max-w-[1100px]">
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-5 max-[600px]:grid-cols-1">
+<div class="mx-auto w-full max-w-[1000px]">
+  <ul
+    class="m-0 grid list-none grid-cols-5 gap-4 p-0 max-[900px]:grid-cols-4 max-[700px]:grid-cols-3 max-[480px]:grid-cols-2 max-[480px]:gap-3"
+    aria-label="Skills and tools"
+  >
     @for (skill of skills; track skill.title) {
-      <div class="card card-hover flex items-center gap-4 p-5 text-left">
-        <div class="flex size-14 shrink-0 items-center justify-center rounded-xl border border-brand/20 bg-brand/10">
-          <img [src]="skill.icon | icon: 80" alt="" class="size-9 object-contain" />
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="flex items-baseline justify-between gap-2">
-            <span class="truncate text-[16px] font-semibold text-fg">{{ skill.title }}</span>
-            <span class="text-[13px] font-semibold text-accent">{{ skill.progress }}%</span>
-          </div>
-          <div
-            class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-fg/10"
-            role="progressbar"
-            [attr.aria-label]="skill.title"
-            [attr.aria-valuenow]="skill.progress"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <div
-              class="h-full w-(--progress) rounded-full bg-linear-to-r from-brand to-brand-light"
-              [style.--progress.%]="skill.progress"
-            ></div>
-          </div>
-        </div>
-      </div>
+      <li class="card card-hover group flex flex-col items-center gap-3 px-4 py-6 text-center">
+        <span
+          class="flex size-16 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 motion-reduce:transition-none"
+        >
+          <img [src]="skill.icon | icon: 80" alt="" class="size-10 object-contain" loading="lazy" />
+        </span>
+        <span class="text-[15px] leading-snug font-semibold text-fg">{{ skill.title }}</span>
+      </li>
     }
-  </div>
+  </ul>
 
   <div
     class="mt-14 overflow-hidden whitespace-nowrap mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"

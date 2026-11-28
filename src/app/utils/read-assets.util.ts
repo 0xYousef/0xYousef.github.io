@@ -18,7 +18,7 @@ type AssetDir = 'images' | 'icons';
  */
 function assetUrl(dir: AssetDir, name: string, options: ImageOptions = {}): string {
   if (!name) return '';
-  if (/^(https?:)?\/\//.test(name)) return name; // already an absolute URL
+  if (/^(https?:)?\/\//.test(name)) return optimizeCloudinaryUrl(name, options); // already an absolute URL
 
   const { cloudName, folder } = environment.cloudinary;
   const isSvg = /\.svg$/i.test(name);
@@ -37,4 +37,17 @@ export function readIcon(name: string, options?: ImageOptions): string {
 
 export function readImage(name: string, options?: ImageOptions): string {
   return assetUrl('images', name, options);
+}
+
+/**
+ * Adds automatic format/quality (and resizing) to a Cloudinary delivery URL that has no
+ * transformation yet, e.g. links stored in the database. Other URLs are returned unchanged.
+ */
+function optimizeCloudinaryUrl(url: string, options: ImageOptions): string {
+  const m = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(v\d+\/.+)$/.exec(url);
+  if (!m || /\.svg$/i.test(url)) return url;
+  const transforms = ['f_auto', 'q_auto'];
+  if (options.transform) transforms.push(options.transform);
+  if (options.width) transforms.push('c_limit', `w_${options.width}`, 'dpr_2.0');
+  return `${m[1]}${transforms.join(',')}/${m[2]}`;
 }

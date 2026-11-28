@@ -14,7 +14,7 @@
  * SVGs are skipped: the site keeps serving those locally.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -95,6 +95,7 @@ async function main() {
   console.log(`Uploading ${files.length} files to cloud "${creds.cloudName}"...`);
   let ok = 0;
   const failures = [];
+  const links = [];
   const queue = [...files];
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async () => {
@@ -102,6 +103,7 @@ async function main() {
         try {
           const r = await upload(creds, file);
           ok++;
+          links.push({ file: file.path.slice(ROOT.length), publicId: file.publicId, url: r.secure_url });
           console.log(`  ok    ${file.publicId}  (${r.format}, ${r.width}x${r.height}, ${Math.round(r.bytes / 1024)} KB)`);
         } catch (err) {
           failures.push(file.publicId);
@@ -111,7 +113,10 @@ async function main() {
     }),
   );
 
-  console.log(`\nDone: ${ok} uploaded, ${failures.length} failed.`);
+  // Public delivery links (no secrets), handy for reuse elsewhere.
+  links.sort((a, b) => a.publicId.localeCompare(b.publicId));
+  writeFileSync(join(ROOT, 'scripts/cloudinary-links.json'), JSON.stringify(links, null, 2) + '\n');
+  console.log(`\nDone: ${ok} uploaded, ${failures.length} failed. Links saved to scripts/cloudinary-links.json`);
   if (failures.length) process.exitCode = 1;
   else console.log(`Next: set cloudName: '${creds.cloudName}' in src/environments/environment.ts`);
 }
