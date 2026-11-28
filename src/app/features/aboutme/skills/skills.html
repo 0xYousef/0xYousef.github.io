@@ -8,7 +8,7 @@
         <span
           class="flex size-16 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 motion-reduce:transition-none"
         >
-          <img [src]="skill.icon | icon: 80" alt="" class="size-10 object-contain" loading="lazy" />
+          <img [src]="skill.icon | image: 80" alt="" class="size-10 object-contain" loading="lazy" />
         </span>
         <span class="text-[15px] leading-snug font-semibold text-fg">{{ skill.title }}</span>
       </li>
@@ -24,7 +24,7 @@
         @for (skill of sliderIcons; track $index) {
           <img
             class="mx-7 size-14 opacity-70 grayscale transition-all duration-300 hover:scale-110 hover:opacity-100 hover:grayscale-0"
-            [src]="skill.icon | icon: 80"
+            [src]="skill.icon | image: 80"
             alt=""
           />
         }

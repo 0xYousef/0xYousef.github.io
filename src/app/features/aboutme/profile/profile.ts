@@ -3,6 +3,7 @@ import { Social, UserInfo } from '../../../models/profileinfo.model';
 import { Accounts } from '../../../shared/accounts/accounts';
 import { MetaService } from '../../../services/meta.service';
 import { ImagePipe } from '../../../shared/pipes/asset.pipe';
+import { HEADSHOT_TRANSFORM } from '../../../utils/read-assets.util';
 
 @Component({
   selector: 'app-profile',
@@ -17,6 +18,7 @@ export class Profile implements OnInit {
   user !: UserInfo
   accounts !: Social[];
 
+  protected readonly headshot = HEADSHOT_TRANSFORM;
   personalInfo: { label: string; value: string }[] = [];
 
   ngOnInit(): void {

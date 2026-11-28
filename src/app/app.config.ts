@@ -1,8 +1,15 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
 
 import { routes } from './app.routes';
+import { PortfolioStore } from './services/portfolio-store.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,6 +21,8 @@ export const appConfig: ApplicationConfig = {
       withViewTransitions({ skipInitialTransition: true }),
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
     ),
-    provideHttpClient()
+    provideHttpClient(),
+    // Fetch the portfolio from MongoDB (via the API) before the first page renders.
+    provideAppInitializer(() => inject(PortfolioStore).load()),
   ]
 };

@@ -13,7 +13,9 @@ export type ViewSection =
   | { type: 'heading'; text: string; id: string }
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
-  | { type: 'code'; language: string; snippet: string }
+  | { type: 'code'; language: string; caption?: string; snippet: string }
+  | { type: 'note' | 'tip'; text: string }
+  | { type: 'quote'; text: string; author?: string }
   | { type: 'image'; url: string; caption?: string };
 
 @Component({
@@ -43,7 +45,7 @@ export class Blog implements OnInit {
     this.route.paramMap
       .pipe(
         tap((params) => {
-          const id = Number(params.get('id'));
+          const id = params.get('id') ?? '';
           this.blog = this.blogsService.getPostMetaById(id) ?? null;
           this.notFound = !this.blog;
           this.loading = !!this.blog;
@@ -122,7 +124,12 @@ export class Blog implements OnInit {
         case 'list':
           return [{ type: 'list', items: s.items }];
         case 'code':
-          return [{ type: 'code', language: s.language, snippet: s.snippet }];
+          return [{ type: 'code', language: s.language, caption: s.caption, snippet: s.snippet }];
+        case 'note':
+        case 'tip':
+          return [{ type: s.type, text: s.text }];
+        case 'quote':
+          return [{ type: 'quote', text: s.text, author: s.author }];
         case 'image':
           return [{ type: 'image', url: s.url, caption: s.caption }];
         default:

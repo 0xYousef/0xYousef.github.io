@@ -16,7 +16,7 @@ import { blogMatches, tokenize } from '../../../services/search.service';
   templateUrl: './category-blogs.html',
 })
 export class CategoryBlogs implements OnInit {
-  blogs!: BlogMeta[];
+  blogs: BlogMeta[] = [];
   filteredBlogs: BlogMeta[] = [];
 
   activeFilter: string = 'All';
@@ -28,8 +28,13 @@ export class CategoryBlogs implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    this.blogs = this.blogServices.posts;
-    this.filteredBlogs = [...this.blogs];
+    // /blogs/project and /blogs/article show only that type; /blogs/all shows everything.
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      const type = params.get('type') ?? 'all';
+      this.blogs = this.blogServices.posts.filter((b) => type === 'all' || b.postType === type);
+      this.activeFilter = 'All';
+      this.filterBlogs();
+    });
 
     // Pre-fill the search from links like /blogs/all?q=angular (used by the site search).
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {

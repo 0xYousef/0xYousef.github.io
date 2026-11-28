@@ -1,19 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Social, UserInfo } from '../../models/profileinfo.model';
 import { Accounts } from '../../shared/accounts/accounts';
-import { IconPipe } from '../../shared/pipes/asset.pipe';
-import ACCOUNTS_DATA from '../../../assets/db/accounts.json';
-import PERSONAL_DATA from '../../../assets/db/personal_data.json';
+import { ImagePipe } from '../../shared/pipes/asset.pipe';
+import { PortfolioStore } from '../../services/portfolio-store.service';
 
 @Component({
   selector: 'app-footer',
-  imports: [Accounts, IconPipe],
+  imports: [Accounts, ImagePipe],
   templateUrl: './footer.html',
 })
 export class Footer {
-  readonly userInfo = PERSONAL_DATA as UserInfo;
-  readonly accounts = ACCOUNTS_DATA as Social[];
+  private readonly store = inject(PortfolioStore);
+  readonly userInfo: UserInfo = this.store.data.personal;
+  readonly accounts: Social[] = this.store.data.accounts;
   readonly year = new Date().getFullYear();
+  readonly emailIcon = this.store.assetLink('email');
+  readonly phoneIcon = this.store.assetLink('phone-icon');
 
   /**
    * Dialable tel: link. Drops the local trunk "0" written after the country code

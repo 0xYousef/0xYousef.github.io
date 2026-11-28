@@ -1,5 +1,3 @@
-export const PostsTypes = ['blogs', 'projects', 'tutorial'];
-
 export interface UserInfo {
   title: string;
   email: string;

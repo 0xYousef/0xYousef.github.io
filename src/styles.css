@@ -4,7 +4,6 @@
    Theme tokens. Dark is the default look; light applies when the visitor's
    system prefers it (and no choice was made), or when <html data-theme="light">.
    The theme toggle in the top bar sets data-theme and remembers the choice.
-   `.on-dark` keeps a block dark in either theme (used by the footer).
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
   --footer-tone: #060607; /* footer: a step apart from the page in each theme */
@@ -18,8 +17,7 @@
   --footer-tone: #e6ddd0;
 }
 
-:root,
-.on-dark {
+:root {
   color-scheme: dark;
   /* Surfaces, from back to front. Each layer is a visible step lighter. */
   --page: #0b0b0c; /* base sections */
@@ -164,6 +162,42 @@
   }
   --animate-spin-slow: spin-slow 14s linear infinite;
   --animate-ping-soft: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  /* 404 page */
+  --animate-float: float 4.5s ease-in-out infinite;
+  --animate-orbit: orbit 7s linear infinite;
+  --animate-drift: drift 16s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes orbit {
+    from {
+      transform: rotate(0deg) translateX(var(--orbit-r, 90px)) rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg) translateX(var(--orbit-r, 90px)) rotate(-360deg);
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(6%, -8%) scale(1.08);
+    }
+    66% {
+      transform: translate(-6%, 6%) scale(0.95);
+    }
+  }
 
   @keyframes rise {
     from {
@@ -452,12 +486,3 @@ app-section-layout:nth-of-type(even) > section {
   background-color: var(--band);
 }
 
-/* Icons inside an always-dark block stay white in the light theme. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) .on-dark .icon-mono {
-    filter: none;
-  }
-}
-:root[data-theme='light'] .on-dark .icon-mono {
-  filter: none;
-}

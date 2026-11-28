@@ -33,8 +33,8 @@
       >
         <img
           class="size-full object-cover transition-transform duration-500 hover:scale-105"
-          [src]="'profile-headshot.png' | image: 300"
-          [alt]="user.image || 'Profile photo'"
+          [src]="user.image | image: 300 : headshot"
+          [alt]="'Portrait of ' + user.name"
         />
       </div>
     </div>

@@ -12,13 +12,13 @@
           [href]="'mailto:' + userInfo.email"
           class="inline-flex items-center gap-2.5 break-all text-fg-3 no-underline transition-colors hover:text-accent"
         >
-          <img class="icon-mono size-6 shrink-0" [src]="'email.png' | icon: 28" alt="" />
+          <img class="icon-mono size-6 shrink-0" [src]="emailIcon | image: 28" alt="" />
           {{ userInfo.email }}
         </a>
       </li>
       <li>
         <a [href]="phoneHref" class="inline-flex items-center gap-2.5 text-fg-3 no-underline transition-colors hover:text-accent">
-          <img class="icon-mono size-6 shrink-0" [src]="'phone.png' | icon: 28" alt="" />
+          <img class="icon-mono size-6 shrink-0" [src]="phoneIcon | image: 28" alt="" />
           {{ userInfo.phone }}
         </a>
       </li>

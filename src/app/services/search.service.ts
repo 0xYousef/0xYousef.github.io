@@ -115,7 +115,7 @@ export class SearchService {
   }
 
   private lastModified(item: SearchItem): number {
-    const blog = this.blogs.getPostMetaById(Number(item.link[2]));
+    const blog = this.blogs.getPostMetaById(String(item.link[2]));
     return blog ? Date.parse(blog.last_modified) : 0;
   }
 }

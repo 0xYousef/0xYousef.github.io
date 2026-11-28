@@ -1,6 +1,4 @@
-import { environment } from '../../environments/environment';
-
-/** Options for Cloudinary delivery. Ignored when images are served locally. */
+/** Options for Cloudinary delivery. */
 export interface ImageOptions {
   /** Target display width in CSS pixels; Cloudinary scales down to it (never up). */
   width?: number;
@@ -8,46 +6,37 @@ export interface ImageOptions {
   transform?: string;
 }
 
-type AssetDir = 'images' | 'icons';
+/** Head-and-shoulders portrait cut from a full photo by Cloudinary's face detection. */
+export const HEADSHOT_TRANSFORM = 'c_thumb,g_face,ar_1:1,w_660,z_0.55';
 
 /**
- * Builds the URL for a file in src/assets/{images,icons}.
- * With a Cloudinary cloud name configured, raster images come from the Cloudinary CDN
- * (auto format + quality, resized to `width`). SVGs always stay local: they are tiny,
- * and Cloudinary often blocks SVG delivery by default.
+ * Image links in MongoDB are Cloudinary delivery URLs. This adds automatic format/quality and
+ * resizing to them. SVGs are never served: Cloudinary converts them to PNG via the extension.
+ * Other URLs are returned unchanged.
  */
-function assetUrl(dir: AssetDir, name: string, options: ImageOptions = {}): string {
-  if (!name) return '';
-  if (/^(https?:)?\/\//.test(name)) return optimizeCloudinaryUrl(name, options); // already an absolute URL
-
-  const { cloudName, folder } = environment.cloudinary;
-  const isSvg = /\.svg$/i.test(name);
-  if (!cloudName || isSvg) return `assets/${dir}/${name}`;
-
-  const publicId = `${folder}/${dir}/${name.replace(/\.[^.]+$/, '')}`;
-  const transforms = ['f_auto', 'q_auto'];
-  if (options.transform) transforms.push(options.transform);
-  if (options.width) transforms.push('c_limit', `w_${options.width}`, 'dpr_2.0');
-  return `https://res.cloudinary.com/${cloudName}/image/upload/${transforms.join(',')}/${encodeURI(publicId)}`;
-}
-
-export function readIcon(name: string, options?: ImageOptions): string {
-  return assetUrl('icons', name, options);
-}
-
-export function readImage(name: string, options?: ImageOptions): string {
-  return assetUrl('images', name, options);
-}
-
-/**
- * Adds automatic format/quality (and resizing) to a Cloudinary delivery URL that has no
- * transformation yet, e.g. links stored in the database. Other URLs are returned unchanged.
- */
-function optimizeCloudinaryUrl(url: string, options: ImageOptions): string {
+export function cloudinaryImage(url: string, options: ImageOptions = {}): string {
   const m = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(v\d+\/.+)$/.exec(url);
-  if (!m || /\.svg$/i.test(url)) return url;
-  const transforms = ['f_auto', 'q_auto'];
-  if (options.transform) transforms.push(options.transform);
-  if (options.width) transforms.push('c_limit', `w_${options.width}`, 'dpr_2.0');
-  return `${m[1]}${transforms.join(',')}/${m[2]}`;
+  if (!m) return url;
+  return `${m[1]}${transformPath(options)}/${m[2].replace(/\.svg$/i, '.png')}`;
+}
+
+/**
+ * Square face crop of a Cloudinary photo as a PNG, for the browser tab icon.
+ * `round` cuts it to a circle (tab icon); leave it square for apple-touch-icon, which iOS rounds itself.
+ */
+export function faceIcon(url: string, size: number, round: boolean): string {
+  const m = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(v\d+\/.+?)(\.[a-z0-9]+)?$/i.exec(url);
+  if (!m) return '';
+  const steps = [`c_thumb,g_face,ar_1:1,w_${size},z_0.75`, round ? 'r_max' : '', 'f_png'].filter(Boolean);
+  return `${m[1]}${steps.join('/')}/${m[2]}.png`;
+}
+
+/**
+ * Cloudinary transformation path. A custom transform (e.g. a face crop) runs first as its own
+ * step, then automatic format/quality and resizing; separate steps keep crop modes from clashing.
+ */
+function transformPath(options: ImageOptions): string {
+  const delivery = ['f_auto', 'q_auto'];
+  if (options.width) delivery.push('c_limit', `w_${options.width}`, 'dpr_2.0');
+  return [options.transform, delivery.join(',')].filter(Boolean).join('/');
 }

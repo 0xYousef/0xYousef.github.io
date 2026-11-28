@@ -46,13 +46,18 @@ jobs:
       - name: Build Angular app
         run: npx ng build --configuration=production
 
+      # GitHub Pages serves 404.html for unknown paths. A copy of the app's index.html lets
+      # Angular route deep links like /about-me or /blogs/article/<id> on refresh.
+      - name: Add SPA fallback page
+        run: cp dist/YousefPortfolio/browser/index.html dist/YousefPortfolio/browser/404.html
+
       - name: Configure Pages
         uses: actions/configure-pages@v4
 
       - name: Upload artifact for Pages
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist/JoPortfolio/browser
+          path: dist/YousefPortfolio/browser
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4

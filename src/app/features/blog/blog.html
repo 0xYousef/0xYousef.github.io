@@ -14,6 +14,9 @@
 
     <h1 class="m-0 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.12] font-bold tracking-[-0.02em] text-fg">{{ blog.title }}</h1>
     <p class="max-w-[720px] text-[17px] leading-[1.7] text-muted">{{ blog.description }}</p>
+    @if (blog.link) {
+      <a class="btn-primary btn-sm w-fit" [href]="blog.link" target="_blank" rel="noopener">View project<span class="sr-only"> (opens in a new tab)</span></a>
+    }
 
     <div class="flex flex-wrap gap-2">
       @for (tag of blog.tags; track tag) {
@@ -56,7 +59,13 @@
           @case ('code') {
             <div class="card overflow-hidden bg-elev-2">
               <div class="flex items-center justify-between border-b border-fg/10 bg-fg/[0.03] px-4 py-2">
-                <span class="font-[family-name:monospace] text-[14px] text-accent">{{ section.language }}</span>
+                <span class="flex items-center gap-2 font-[family-name:monospace] text-[13px]">
+                  @if (section.caption) {
+                    <span class="text-fg-3">{{ section.caption }}</span>
+                    <span class="text-faint">·</span>
+                  }
+                  <span class="text-accent">{{ section.language }}</span>
+                </span>
                 <button
                   class="btn-secondary btn-sm min-w-[76px] px-3 py-1"
                   type="button"
@@ -70,6 +79,26 @@
                 class="m-0 overflow-x-auto bg-transparent p-4 text-[14px] leading-[1.6] text-code"
               ><code class="font-[family-name:monospace]">{{ section.snippet }}</code></pre>
             </div>
+          }
+          @case ('note') {
+            <aside class="flex gap-3 rounded-xl border border-line border-l-4 border-l-sky-500 bg-sky-500/[0.07] p-4 text-[15.5px] leading-[1.7] text-fg-3" role="note">
+              <svg class="mt-0.5 size-5 shrink-0 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+              <p><strong class="font-semibold text-fg">Note: </strong>{{ section.text }}</p>
+            </aside>
+          }
+          @case ('tip') {
+            <aside class="flex gap-3 rounded-xl border border-line border-l-4 border-l-emerald-500 bg-emerald-500/[0.07] p-4 text-[15.5px] leading-[1.7] text-fg-3" role="note">
+              <svg class="mt-0.5 size-5 shrink-0 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z" /></svg>
+              <p><strong class="font-semibold text-fg">Tip: </strong>{{ section.text }}</p>
+            </aside>
+          }
+          @case ('quote') {
+            <figure class="m-0 border-l-4 border-brand py-1 pl-5">
+              <blockquote class="m-0 text-[19px] leading-[1.6] font-medium text-fg italic">“{{ section.text }}”</blockquote>
+              @if (section.author) {
+                <figcaption class="mt-2 text-[14px] text-muted">— {{ section.author }}</figcaption>
+              }
+            </figure>
           }
           @case ('image') {
             <figure>

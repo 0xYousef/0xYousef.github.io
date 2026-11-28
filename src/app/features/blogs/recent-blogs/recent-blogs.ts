@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { BlogMeta } from '../../../models/blog.model';
 import { Cards } from "../../../shared/cards/cards";
-import BLOGS_DATA from '../../../../assets/db/blogs.json';
+import { BlogsService } from '../../../services/blogs.service';
 
 import { FormsModule } from '@angular/forms';
 
@@ -12,10 +12,12 @@ import { FormsModule } from '@angular/forms';
 })
 export class RecentBlogs {
   blogs!: BlogMeta[];
-  
+  private readonly blogsService = inject(BlogsService);
+
   ngOnInit(): void {
-    this.blogs = BLOGS_DATA as BlogMeta[];
-    this.filteredBlogs = this.blogs.slice(-3);
+    this.blogs = this.blogsService.posts;
+    // The three most recently published posts, newest first.
+    this.filteredBlogs = [...this.blogs].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
   }
   
   filteredBlogs: BlogMeta[] = [];

@@ -1,10 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { Skill } from '../../../models/aboutme.model';
-import { IconPipe } from '../../../shared/pipes/asset.pipe';
+import { ImagePipe } from '../../../shared/pipes/asset.pipe';
 
 @Component({
   selector: 'app-skills',
-  imports: [IconPipe],
+  imports: [ImagePipe],
   standalone: true,
   templateUrl: './skills.html',
 })

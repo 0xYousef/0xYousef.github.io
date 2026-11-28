@@ -40,3 +40,6 @@ Thumbs.db
 # Local secrets (Cloudinary credentials, etc.)
 .env
 .env.*
+
+# MongoDB backups made before data rewrites
+scripts/backup-*.json
