@@ -1,59 +1,70 @@
-<div class="Volunteers">
-@for (Volunteer of volunteers; track Volunteer)
-  {
-    <div class="volunteering-item" (click)="showDetails(Volunteer)">
-    <div class="vol-btn">
-      <img [src]="'assets/images/' + Volunteer.image" alt="{{ Volunteer.company }}" />
-      <div>
-        <h3>{{ Volunteer.title }}</h3>
-        <p class="company">{{ Volunteer.company }}</p>
-      </div>
-    </div>
-  </div>
+<div class="mx-auto grid w-full max-w-[1000px] grid-cols-2 gap-5 max-[800px]:grid-cols-1">
+  @for (Volunteer of volunteers; track Volunteer) {
+    <button
+      class="card card-hover group flex w-full cursor-pointer items-center gap-5 p-5 text-left max-[600px]:flex-col max-[600px]:text-center"
+      type="button"
+      (click)="showDetails(Volunteer)"
+    >
+      <img
+        class="size-16 shrink-0 rounded-xl bg-white object-contain p-1.5"
+        [src]="Volunteer.image | image: 70"
+        alt=""
+      />
+      <span class="min-w-0">
+        <span class="block font-sans text-[17px] leading-snug font-bold text-white transition-colors group-hover:text-brand">
+          {{ Volunteer.title }}
+        </span>
+        <span class="mt-1 block font-sans text-[14px] text-[#aaa]">{{ Volunteer.company }}</span>
+      </span>
+    </button>
   }
 
   @if (selectedVolunteer) {
-  <div class="popup">
-    <div class="popup-content">
-      <button class="close-btn" (click)="closePopup()" (cancel)="closePopup()">×</button>
+    <div
+      class="fixed inset-0 z-9999 flex animate-fade-in items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      (click)="closePopup()"
+    >
+      <div
+        class="relative w-full max-w-[600px] animate-slide-up rounded-2xl border border-white/10 bg-[#111] p-8 text-left text-white shadow-[0_0_60px_rgba(245,157,26,0.2)] max-[600px]:p-5"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="selectedVolunteer.title"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          class="absolute top-4 right-4 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-transparent font-sans text-[20px] text-[#aaa] transition-colors hover:border-brand hover:text-brand"
+          type="button"
+          aria-label="Close"
+          (click)="closePopup()"
+        >
+          ×
+        </button>
 
-      <div class="popup-header">
-        <img
-          [src]="'assets/images/'+selectedVolunteer.image"
-          alt="{{ selectedVolunteer.company }}"
-        />
-        <div>
-          <h3>{{ selectedVolunteer.title }}</h3>
-          <p class="company">{{ selectedVolunteer.company }}</p>
-        </div>
-      </div>
-
-      <div class="popup-details">
-        <p>
-          <strong>Duration:</strong>
-          {{ selectedVolunteer.duration.start }} → {{ selectedVolunteer.duration.end }}
-        </p>
-      </div>
-
-      <div class="popup-description">
-        <p>{{ selectedVolunteer.description }}</p>
-      </div>
-
-      <div class="popup-description">
-        <p>{{ selectedVolunteer.description }}</p>
-        @if (selectedVolunteer.skills.length > 0) {
-          <div  class="skills">
-            <h4>Skills:</h4>
-            <ul>
-              @for (skill of selectedVolunteer.skills; track skill){
-                <li >{{ skill }}</li>
-              }
-            </ul>
+        <div class="mb-5 flex items-center gap-4 pr-10 max-[600px]:flex-col max-[600px]:text-center">
+          <img
+            class="size-16 rounded-xl bg-white object-contain p-1.5"
+            [src]="selectedVolunteer.image | image: 70"
+            alt=""
+          />
+          <div>
+            <h4 class="text-[20px] leading-snug font-bold">{{ selectedVolunteer.title }}</h4>
+            <p class="mt-1 text-[14px] text-brand">{{ selectedVolunteer.company }}</p>
           </div>
+        </div>
 
+        <span class="chip">{{ selectedVolunteer.duration.start }} - {{ selectedVolunteer.duration.end }}</span>
+
+        <p class="mt-4 text-[15px] leading-[1.7] text-[#bbb]">{{ selectedVolunteer.description }}</p>
+
+        @if (selectedVolunteer.skills.length > 0) {
+          <p class="eyebrow mt-6 mb-3">Skills</p>
+          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+            @for (skill of selectedVolunteer.skills; track skill) {
+              <li class="chip">{{ skill }}</li>
+            }
+          </ul>
         }
       </div>
     </div>
-  </div>
   }
-  </div>
+</div>

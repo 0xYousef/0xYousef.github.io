@@ -7,10 +7,21 @@ import { Navigator } from '../../services/navigator.service';
   selector: 'app-explore-blogs',
   imports: [],
   templateUrl: './explore-blogs.html',
-  styleUrl: './explore-blogs.css',
 })
 export class ExploreBlogs {
-  
+  readonly categories = [
+    {
+      type: 'project',
+      label: 'Projects',
+      description: 'Discover innovative projects built with modern technologies.',
+    },
+    {
+      type: 'article',
+      label: 'Articles',
+      description: 'Read technical articles and blogs on development topics.',
+    },
+  ];
+
   selectedType(type:string){
     this.navigator.goToCategory(type);
   }

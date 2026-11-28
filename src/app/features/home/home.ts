@@ -10,7 +10,6 @@ import { MetaService } from '../../services/meta.service';
   selector: 'app-home',
   imports: [PageLayout, SectionLayout, ExploreBlogs, ExploreServieces, WelcomeBoard],
   templateUrl: './home.html',
-  styleUrl: './home.css',
 })
 export class Home {
   private metaService : MetaService = inject(MetaService)

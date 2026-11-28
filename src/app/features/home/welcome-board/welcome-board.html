@@ -1,40 +1,114 @@
-<section class="hero">
-  <div class="hero-content">
-    <p class="intro">Hi I am</p>
-    <h1 class="name">{{ userInfo.name }}</h1>
+<section
+  class="relative isolate flex flex-col items-center overflow-hidden px-4 pt-14 pb-16 text-center max-[600px]:pt-8 max-[600px]:pb-12"
+  aria-labelledby="hero-name"
+>
+  <!-- Background: soft orange spotlight + fading dot grid -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side_at_50%_30%,rgba(245,157,26,0.22),transparent)]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] mask-[radial-gradient(closest-side_at_50%_40%,black,transparent)] bg-size-[22px_22px]"
+    aria-hidden="true"
+  ></div>
 
-    <h2 class="role">{{ userInfo.title }}</h2>
-    
-    <div class="social-media">
-      <app-accounts [accounts]="accounts"></app-accounts>
+  <!-- Photo in an animated ring -->
+  <div class="relative size-[320px] motion-safe:animate-rise max-[600px]:size-[240px]">
+    <div
+      class="absolute -inset-[5px] rounded-full bg-[conic-gradient(from_0deg,#f59d1a,#ffc75f,#ff9503,rgba(245,157,26,0.05)_70%,#f59d1a)] motion-safe:animate-spin-slow"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_35%,#3a3a3a,#161616)] shadow-[0_0_60px_rgba(245,157,26,0.35)]"
+    >
+      <img
+        class="size-full object-cover"
+        [src]="'profile-headshot.png' | image: 330"
+        [alt]="'Portrait of ' + userInfo.name"
+        width="320"
+        height="320"
+        fetchpriority="high"
+      />
     </div>
-    
-
-
-    <div class="hero-buttons">
-      <a
-         class="btn-primary" (click)="send()">Hire Me</a>
-      <a href="{{userInfo.cv}}" class="btn-outline" download>Download CV</a>
-    </div>
-
-    <div class="stats">
-      <div class="stat-box">
-        <h3>1+</h3>
-        <p>Experiences</p>
-      </div>
-      <div class="stat-box">
-        <h3>6+</h3>
-        <p>Projects</p>
-      </div>
-      <div class="stat-box">
-        <h3>10+</h3>
-        <p>Clients</p>
-      </div>
-    </div>
+    <span
+      class="absolute -bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-[#111] px-3.5 py-1.5 text-[12px] font-medium whitespace-nowrap text-[#ddd] shadow-lg"
+    >
+      <span class="relative flex size-2">
+        <span class="absolute inline-flex size-full rounded-full bg-emerald-400 motion-safe:animate-ping-soft"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+      </span>
+      Open to work
+    </span>
   </div>
 
-  <div class="hero-image">
-    <div class="solid-circle"></div>
-    <img [src]="'assets/images/profile-img.png'" alt="{{userInfo.name}}" />
+  <!-- Intro -->
+  <p
+    class="mt-10 text-[13px] font-medium tracking-[3px] text-brand uppercase motion-safe:animate-rise motion-safe:[animation-delay:80ms]"
+  >
+    Hi, I'm
+  </p>
+  <h1
+    id="hero-name"
+    class="mt-2 text-[clamp(2.4rem,6.5vw,4.25rem)] leading-[1.05] font-bold tracking-[-0.02em] text-white motion-safe:animate-rise motion-safe:[animation-delay:140ms]"
+  >
+    {{ userInfo.name }}
+  </h1>
+  <h2
+    class="mt-3 text-[clamp(1.25rem,3vw,1.75rem)] font-medium text-brand motion-safe:animate-rise motion-safe:[animation-delay:200ms]"
+  >
+    {{ userInfo.title }}
+  </h2>
+
+  <ul
+    class="mt-5 flex list-none flex-wrap justify-center gap-2 p-0 motion-safe:animate-rise motion-safe:[animation-delay:260ms]"
+    aria-label="Specialties"
+  >
+    @for (item of specialties; track item) {
+      <li class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-[13px] text-[#ccc]">
+        {{ item }}
+      </li>
+    }
+  </ul>
+
+  <p
+    class="mt-5 max-w-[560px] text-[16px] leading-[1.7] text-[#aaa] motion-safe:animate-rise motion-safe:[animation-delay:320ms] max-[600px]:text-[15px]"
+  >
+    {{ tagline }}
+  </p>
+
+  <!-- Actions -->
+  <div
+    class="mt-8 flex flex-wrap justify-center gap-3 motion-safe:animate-rise motion-safe:[animation-delay:380ms] max-[480px]:w-full max-[480px]:max-w-[320px] max-[480px]:flex-col"
+  >
+    <button
+      class="cursor-pointer rounded-xl bg-brand px-8 py-3.5 font-sans text-[16px] font-semibold text-black shadow-[0_8px_30px_rgba(245,157,26,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-light hover:shadow-[0_12px_36px_rgba(245,157,26,0.5)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+      type="button"
+      (click)="send()"
+    >
+      Hire Me
+    </button>
+    <a
+      class="rounded-xl border border-white/20 px-8 py-3.5 text-[16px] font-semibold text-white no-underline transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+      [href]="userInfo.cv"
+      target="_blank"
+      rel="noopener"
+      >Download CV</a
+    >
   </div>
+
+  <div class="mt-6 flex justify-center motion-safe:animate-rise motion-safe:[animation-delay:440ms]">
+    <app-accounts [accounts]="accounts"></app-accounts>
+  </div>
+
+  <!-- Stats -->
+  <dl
+    class="mt-8 grid grid-cols-3 divide-x max-[480px]:w-full max-[480px]:max-w-[320px] divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm motion-safe:animate-rise motion-safe:[animation-delay:500ms]"
+  >
+    @for (stat of stats; track stat.label) {
+      <div class="flex flex-col-reverse px-9 py-4 max-[480px]:px-2.5 max-[480px]:py-3">
+        <dt class="text-[12px] tracking-[1px] text-[#999] uppercase max-[480px]:text-[10.5px] max-[480px]:tracking-[0.3px]">{{ stat.label }}</dt>
+        <dd class="text-[28px] leading-tight font-bold text-brand max-[480px]:text-[24px]">{{ stat.value }}</dd>
+      </div>
+    }
+  </dl>
 </section>

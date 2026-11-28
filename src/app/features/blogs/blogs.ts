@@ -8,7 +8,6 @@ import { RecentBlogs } from "./recent-blogs/recent-blogs";
   selector: 'app-blogs',
   imports: [PageLayout, SectionLayout, ExploreBlogs, RecentBlogs],
   templateUrl: './blogs.html',
-  styleUrl: './blogs.css',
 })
 export class Blogs {
 

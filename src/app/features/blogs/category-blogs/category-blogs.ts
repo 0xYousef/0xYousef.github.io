@@ -1,55 +1,60 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Cards } from "../../../shared/cards/cards";
-import { BlogMeta } from '../../../models/blog.model';
-import { SectionLayout } from "../../../shared/section-layout/section-layout";
-import { PageLayout } from "../../../shared/page-layout/page-layout";
-import { BlogsService } from '../../../services/blogs.service';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { Cards } from '../../../shared/cards/cards';
+import { BlogMeta } from '../../../models/blog.model';
+import { SectionLayout } from '../../../shared/section-layout/section-layout';
+import { PageLayout } from '../../../shared/page-layout/page-layout';
+import { BlogsService } from '../../../services/blogs.service';
+import { blogMatches, tokenize } from '../../../services/search.service';
 
 @Component({
   selector: 'app-category-blogs',
   standalone: true,
   imports: [Cards, SectionLayout, PageLayout, FormsModule],
   templateUrl: './category-blogs.html',
-  styleUrls: ['./category-blogs.css','../recent-blogs/recent-blogs.css'],
 })
-export class CategoryBlogs implements OnInit  {
-
+export class CategoryBlogs implements OnInit {
   blogs!: BlogMeta[];
   filteredBlogs: BlogMeta[] = [];
-  
+
   activeFilter: string = 'All';
   searchTerm: string = '';
 
+
   private blogServices = inject(BlogsService);
-  
+  private route = inject(ActivatedRoute);
+  private destroyRef = inject(DestroyRef);
+
   ngOnInit(): void {
     this.blogs = this.blogServices.posts;
     this.filteredBlogs = [...this.blogs];
+
+    // Pre-fill the search from links like /blogs/all?q=angular (used by the site search).
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      this.searchTerm = params.get('q') ?? '';
+      this.filterBlogs();
+    });
   }
-  
+
   get filters(): string[] {
     const categories = new Set<string>(['All']);
-    this.blogs.forEach(blog => categories.add(blog.category));
+    this.blogs.forEach((blog) => categories.add(blog.category));
     return Array.from(categories);
   }
 
+  /** Filters by search text (title, description, tags, field, category, type) and category. */
   filterBlogs(): void {
-    const searchTermLower = this.searchTerm.toLowerCase();
+    const tokens = tokenize(this.searchTerm);
+    this.filteredBlogs = this.blogs.filter(
+      (blog) =>
+        blogMatches(blog, tokens) && (this.activeFilter === 'All' || blog.category === this.activeFilter),
+    );
+  }
 
-    const filtered = this.blogs.filter(blog => {
-      const matchesSearch =
-        this.searchTerm === '' ||
-        blog.title.toLowerCase().includes(searchTermLower) ||
-        blog.description?.toLowerCase().includes(searchTermLower) ||
-        blog.postType?.toLowerCase().includes(searchTermLower);
-
-      const matchesCategory =
-        this.activeFilter === 'All' || blog.category === this.activeFilter;
-
-      return matchesSearch && matchesCategory;
-    });
-
-    this.filteredBlogs = filtered;
+  clearSearch(): void {
+    this.searchTerm = '';
+    this.filterBlogs();
   }
 }

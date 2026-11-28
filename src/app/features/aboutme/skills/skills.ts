@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { Skill } from '../../../models/aboutme.model';
+import { IconPipe } from '../../../shared/pipes/asset.pipe';
 
 @Component({
   selector: 'app-skills',
-  imports: [],
+  imports: [IconPipe],
   standalone: true,
   templateUrl: './skills.html',
-  styleUrl: './skills.css',
 })
 export class Skills {
   @Input({required:true}) skills!: Skill[];

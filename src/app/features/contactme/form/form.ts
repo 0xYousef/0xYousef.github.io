@@ -8,7 +8,6 @@ import { NgIf } from '@angular/common';
   standalone: true,
   imports: [ReactiveFormsModule, NgIf],
   templateUrl: './form.html',
-  styleUrls: ['./form.css'],
 })
 export class Form {
   contactForm: FormGroup;

@@ -1,32 +1,223 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Ubuntu', sans-serif;
+
+  --color-brand: #f59d1a;
+  --color-brand-light: #ffc75f;
+  --color-brand-soft: #ffb74d;
+  --color-brand-deep: #ff9503;
+  --color-brand-dark: #ce800c;
+  --color-surface: #1a1a1a;
+  --color-surface-2: #1c1c1c;
+  --color-surface-3: #222;
+
+  --animate-slide-down: slide-down 0.3s ease;
+  --animate-move-border: move-border 4s linear infinite;
+  --animate-slide-icons: slide-icons 40s linear infinite;
+  --animate-fade-in: fade-in 0.3s ease;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-spin-slow: spin-slow 14s linear infinite;
+  --animate-ping-soft: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes ping-soft {
+    75%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+  --animate-slide-up: slide-up 0.3s ease;
+
+  @keyframes slide-icons {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes move-border {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
-body {
-  background: #000000;
-  color: #fff;
-  font-family: 'Ubuntu', sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  color: #f59d1a;
-  letter-spacing: 1px;
-  cursor: pointer;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    line-height: normal;
+  }
+
+  /* Keep browser defaults that Tailwind's preflight strips, so existing markup renders the same. */
+  h1, h2, h3, h4, h5, h6 {
+    font-size: revert;
+    font-weight: revert;
+  }
+  ol, ul {
+    list-style: revert;
+  }
+  a {
+    color: revert;
+    text-decoration: revert;
+  }
+  img {
+    display: revert;
+    vertical-align: revert;
+  }
+  /* Form controls keep the browser's own font and placeholder colour, as before the migration.
+     Delete this rule to have them use Ubuntu like the rest of the site. */
+  button, input, select, textarea {
+    font-family: revert;
+    line-height: revert;
+  }
+  ::placeholder {
+    color: revert;
+  }
+
+  body {
+    @apply flex min-h-screen flex-col bg-black font-sans text-white;
+  }
 }
 
-.logo:hover {
-  color: #ffc75f;
+@layer components {
+  .section-content {
+    @apply w-full px-[10%] py-2.5;
+  }
 }
-.section-content {
-    width: 100%;
-    padding: 10px 10%;
+
+/* Orange chevron for custom-styled <select> elements. */
+@utility bg-select-arrow {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%23f59d1a' height='24' width='24' viewBox='0 0 24 24'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 20px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design kit: the shared look every page uses (see the welcome section).
+   Layouts differ per page; these keep the feel consistent.
+   ───────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Orange spotlight + fading dot grid behind a section. Needs a positioned parent: add `relative isolate`. */
+  .spotlight::before,
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .spotlight::before {
+    background: radial-gradient(closest-side at 50% 30%, rgba(245, 157, 26, 0.18), transparent);
+  }
+  .spotlight::after {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(closest-side at 50% 40%, black, transparent);
+  }
+
+  /* Small orange label above a heading ("HI, I'M", "EXPERIENCE"). */
+  .eyebrow {
+    @apply text-[13px] font-medium tracking-[3px] text-brand uppercase;
+  }
+
+  /* Card surface: dark glass, thin border, orange glow on hover. */
+  .card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.03] transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-brand/40 hover:bg-white/[0.05] hover:shadow-[0_12px_40px_rgba(245,157,26,0.18)];
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-7 py-3 font-sans text-[15px] font-semibold no-underline transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 bg-brand text-black shadow-[0_8px_30px_rgba(245,157,26,0.3)] hover:-translate-y-0.5 hover:bg-brand-light hover:shadow-[0_12px_36px_rgba(245,157,26,0.45)];
+  }
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-7 py-3 font-sans text-[15px] font-semibold no-underline transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 border border-white/20 bg-transparent text-white hover:-translate-y-0.5 hover:border-brand hover:text-brand;
+  }
+  .btn-sm {
+    @apply rounded-lg px-4 py-2 text-[13px];
+  }
+
+  /* Pill tag */
+  .chip {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-[13px] whitespace-nowrap transition-colors duration-300 border-white/10 bg-white/5 text-[#ccc];
+  }
+  .chip-brand {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-[13px] whitespace-nowrap transition-colors duration-300 border-brand/30 bg-brand/10 text-brand;
+  }
+
+  /* Inputs, selects and textareas */
+  .form-field {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 font-sans text-[16px] text-white outline-none transition-all duration-300 placeholder:text-[#777] focus:border-brand focus:bg-white/[0.06] focus:shadow-[0_0_0_4px_rgba(245,157,26,0.12)];
+  }
+
+  /* Scroll-reveal (see RevealDirective). Hidden only when motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    [appReveal]:not(.is-revealed) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    [appReveal] {
+      transition:
+        opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
 }

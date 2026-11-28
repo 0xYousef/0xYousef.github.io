@@ -27,7 +27,8 @@ export type Section =
   | HeadingSection;
 
 export interface ParagraphSection {
-  type: 'p';
+  /** Some posts use 'paragraph' instead of 'p'; both render the same. */
+  type: 'p' | 'paragraph';
   text: string;
 }
 

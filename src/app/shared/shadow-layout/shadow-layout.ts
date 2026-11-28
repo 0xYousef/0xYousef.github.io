@@ -6,7 +6,6 @@ import { PageLayout } from "../page-layout/page-layout";
   standalone: true,
   imports: [PageLayout],
   templateUrl: './shadow-layout.html',
-  styleUrl: './shadow-layout.css',
 })
 export class ShadowLayout {
 

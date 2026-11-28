@@ -9,7 +9,6 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-recent-blogs',
   imports: [Cards, FormsModule],
   templateUrl: './recent-blogs.html',
-  styleUrl: './recent-blogs.css',
 })
 export class RecentBlogs {
   blogs!: BlogMeta[];

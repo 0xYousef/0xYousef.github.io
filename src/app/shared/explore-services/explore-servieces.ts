@@ -1,11 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { Service } from '../../models/profileinfo.model';
+import { IconPipe } from '../pipes/asset.pipe';
 
 @Component({
   selector: 'app-explore-servieces',
-  imports: [],
+  imports: [IconPipe],
   templateUrl: './explore-servieces.html',
-  styleUrl: './explore-servieces.css',
 })
 export class ExploreServieces {
   @Input({required:true}) services !: Service[];

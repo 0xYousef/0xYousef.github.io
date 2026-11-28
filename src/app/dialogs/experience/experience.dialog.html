@@ -1,24 +1,33 @@
 <app-shadow-layout [dialogData]="details" (close)="closeDialog()">
-
-    <div shadow-dialog>
-        <div class="popup-header">
-            <img [src]="'assets/images/' + details?.image" />
-            <div>
-                <h3>{{ details?.title }}</h3>
-                <a [href]="details?.company?.link" target="_blank">{{ details?.company?.name }}</a>
-            </div>
-        </div>
-
-        <div class="popup-details">
-            <p><strong>Field:</strong> {{ details?.field }}</p>
-            <p><strong>Duration:</strong> {{ details?.duration?.start }} - {{ details?.duration?.end }}</p>
-            <p><strong>Location:</strong> {{ details?.location }}</p>
-            <p><strong>Employment Type:</strong> {{ details?.employmentType }}</p>
-        </div>
-
-        <div class="popup-description">
-            <p>{{ details?.description }}</p>
-        </div>
+  <div shadow-dialog>
+    <div class="mb-5 flex items-center gap-4 pr-10 max-[600px]:flex-col max-[600px]:text-center">
+      <img class="size-16 rounded-xl bg-white object-contain p-1.5" [src]="details?.image | image: 70" alt="" />
+      <div>
+        <h4 class="text-[20px] leading-snug font-bold">{{ details?.title }}</h4>
+        <a
+          class="mt-1 inline-block text-[14px] text-brand no-underline hover:text-brand-light"
+          [href]="details?.company?.link"
+          target="_blank"
+          rel="noopener"
+          >{{ details?.company?.name }}</a
+        >
+      </div>
     </div>
 
+    <dl class="grid grid-cols-2 gap-3 max-[500px]:grid-cols-1">
+      @for (row of [
+        { label: 'Field', value: details?.field },
+        { label: 'Duration', value: details?.duration?.start + ' - ' + details?.duration?.end },
+        { label: 'Location', value: details?.location },
+        { label: 'Type', value: details?.employmentType }
+      ]; track row.label) {
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+          <dt class="text-[11px] tracking-[1.5px] text-brand uppercase">{{ row.label }}</dt>
+          <dd class="mt-1 text-[14px] text-[#ddd]">{{ row.value }}</dd>
+        </div>
+      }
+    </dl>
+
+    <p class="mt-5 text-[15px] leading-[1.7] text-[#bbb]">{{ details?.description }}</p>
+  </div>
 </app-shadow-layout>

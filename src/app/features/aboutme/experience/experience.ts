@@ -7,7 +7,6 @@ import { ExperienceDialog } from "../../../dialogs/experience/experience.dialog"
   standalone: true,
   imports: [ExperienceDialog],
   templateUrl: './experience.html',
-  styleUrl: './experience.css',
 })
 export class Experiences {
   @Input({ required: true }) experiences!: Experience[];

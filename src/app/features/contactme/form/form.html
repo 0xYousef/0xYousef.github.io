@@ -1,21 +1,25 @@
-<div class="contact-section">
-  <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="sendEmail()">
+<div class="card mx-auto w-full max-w-[860px] p-8 text-left max-[768px]:p-5">
+  <form
+    class="relative flex w-full flex-col items-center gap-4 [&_label]:w-[45%] [&_label]:flex-1 max-[768px]:[&_label]:w-full max-[768px]:[&_label]:min-w-full"
+    [formGroup]="contactForm"
+    (ngSubmit)="sendEmail()"
+  >
     <!-- Name & Email -->
-    <div class="form-row">
+    <div class="flex w-full flex-wrap justify-center gap-4">
       <label>
-        <input type="text" formControlName="name" placeholder="Full Name *" />
+        <input class="form-field" type="text" formControlName="name" placeholder="Full Name *" />
       </label>
       <label>
-        <input type="email" formControlName="email" placeholder="Email *" />
+        <input class="form-field" type="email" formControlName="email" placeholder="Email *" />
       </label>
     </div>
 
-    <div class="form-row">
+    <div class="flex w-full flex-wrap justify-center gap-4">
       <label>
-        <input type="text" formControlName="subject" placeholder="Subject *" />
+        <input class="form-field" type="text" formControlName="subject" placeholder="Subject *" />
       </label>
       <label>
-        <select formControlName="service">
+        <select class="form-field bg-select-arrow cursor-pointer appearance-none pr-11 text-[#aaa] [&>option]:bg-[#111] [&>option]:text-white" formControlName="service">
           <option value="">Service *</option>
           <option value="Web Development">Web Development</option>
           <option value="Software Testing">Software Testing</option>
@@ -24,23 +28,37 @@
       </label>
     </div>
 
-    <div class="form-row">
+    <div class="flex w-full flex-wrap justify-center gap-4">
       <label>
-        <textarea formControlName="message" placeholder="Message *"></textarea>
+        <textarea class="form-field min-h-[150px] resize-none" formControlName="message" placeholder="Message *"></textarea>
       </label>
     </div>
 
-    <div class="form-action">
-      <button type="submit" [disabled]="sending">
+    <div
+      class="mt-2 self-end max-[768px]:mr-0 max-[768px]:flex max-[768px]:w-full max-[768px]:justify-center max-[768px]:self-center"
+    >
+      <button
+        class="btn-primary min-w-[160px] max-[768px]:w-full max-[768px]:max-w-[300px]"
+        type="submit"
+        [disabled]="sending"
+      >
         {{ sending ? 'Sending...' : 'Send' }}
       </button>
     </div>
   </form>
 
-  <div *ngIf="showDialog" class="dialog-overlay">
-    <div class="dialog-box">
+  <div *ngIf="showDialog" class="fixed inset-0 z-9999 flex animate-fade-in items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+    <div
+      class="w-full max-w-[420px] animate-slide-up rounded-2xl border border-white/10 bg-[#111] p-8 text-center text-white shadow-[0_0_60px_rgba(245,157,26,0.2)]" role="alertdialog" aria-modal="true"
+    >
       <p>{{ dialogMessage }}</p>
-      <button type="button" (click)="closeDialog()">OK</button>
+      <button
+        class="btn-primary btn-sm mt-5"
+        type="button"
+        (click)="closeDialog()"
+      >
+        OK
+      </button>
     </div>
   </div>
 </div>

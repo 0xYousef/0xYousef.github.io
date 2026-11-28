@@ -1,17 +1,29 @@
 <app-page-layout>
-
-    @if (isDisabled) {
-      <div class="overlay">
-        <div class="dialog-box">
-          <button class="close-btn" (click)="closeDialog()">×</button>
-          <ng-content select="[shadow-dialog]"></ng-content>
-        </div>
+  @if (isDisabled) {
+    <div
+      class="pointer-events-auto fixed inset-0 z-9999 flex animate-fade-in items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      (click)="closeDialog()"
+    >
+      <div
+        class="relative w-full max-w-[600px] animate-slide-up rounded-2xl border border-white/10 bg-[#111] p-8 text-left text-white shadow-[0_0_60px_rgba(245,157,26,0.2)] max-[600px]:p-5"
+        role="dialog"
+        aria-modal="true"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          class="absolute top-4 right-4 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-transparent font-sans text-[20px] text-[#aaa] transition-colors hover:border-brand hover:text-brand"
+          type="button"
+          aria-label="Close"
+          (click)="closeDialog()"
+        >
+          ×
+        </button>
+        <ng-content select="[shadow-dialog]"></ng-content>
       </div>
-    }
-  
-    <div class="content">
-        <ng-content></ng-content>
     </div>
-  
-  </app-page-layout>
-  
+  }
+
+  <div>
+    <ng-content></ng-content>
+  </div>
+</app-page-layout>

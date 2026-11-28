@@ -1,12 +1,12 @@
 import { Component, ElementRef, Input } from '@angular/core';
 import { BlogMeta } from '../../models/blog.model';
 import { Navigator } from '../../services/navigator.service';
+import { ImagePipe } from '../pipes/asset.pipe';
 
 @Component({
   selector: 'app-cards',
-  imports: [],
+  imports: [ImagePipe],
   templateUrl: './cards.html',
-  styleUrl: './cards.css',
 })
 export class Cards {
 

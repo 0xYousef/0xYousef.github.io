@@ -1,26 +1,47 @@
-
-<div class="skills">
-<div class="skills-container" >
-    @for (skill of skills; track skill.title){
-    <div>
-    <img [src]="'assets/icons/'+skill.icon" alt="{{skill.icon}}" class="skill-icon">
-    <div class="skill-name">{{skill.title}}</div>
-    <div class="bar">
-        <div class="progress" [style.--progress.%]="skill.progress"></div>
-    </div>
-    <div class="percent">{{skill.progress}}%</div>
-    </div>
+<div class="mx-auto w-full max-w-[1100px]">
+  <div class="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-5 max-[600px]:grid-cols-1">
+    @for (skill of skills; track skill.title) {
+      <div class="card card-hover flex items-center gap-4 p-5 text-left">
+        <div class="flex size-14 shrink-0 items-center justify-center rounded-xl border border-brand/20 bg-brand/10">
+          <img [src]="skill.icon | icon: 80" alt="" class="size-9 object-contain" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="truncate text-[16px] font-semibold text-white">{{ skill.title }}</span>
+            <span class="text-[13px] font-semibold text-brand">{{ skill.progress }}%</span>
+          </div>
+          <div
+            class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/10"
+            role="progressbar"
+            [attr.aria-label]="skill.title"
+            [attr.aria-valuenow]="skill.progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div
+              class="h-full w-(--progress) rounded-full bg-linear-to-r from-brand to-brand-light"
+              [style.--progress.%]="skill.progress"
+            ></div>
+          </div>
+        </div>
+      </div>
     }
+  </div>
 
-</div>
-
-<div class="skills-slider">
-    <div class="skills-track" >
-    @if (skills.length>0) {
-        @for (skill of sliderIcons; track $index){
-        <img [src]="'assets/icons/'+skill.icon" alt="{{skill.icon}}"/>
+  <div
+    class="mt-14 overflow-hidden whitespace-nowrap mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+    aria-hidden="true"
+  >
+    <div class="inline-flex motion-safe:animate-slide-icons">
+      @if (skills.length > 0) {
+        @for (skill of sliderIcons; track $index) {
+          <img
+            class="mx-7 size-14 opacity-70 grayscale transition-all duration-300 hover:scale-110 hover:opacity-100 hover:grayscale-0"
+            [src]="skill.icon | icon: 80"
+            alt=""
+          />
         }
-    }
+      }
     </div>
-</div>
+  </div>
 </div>

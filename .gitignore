@@ -36,3 +36,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Local secrets (Cloudinary credentials, etc.)
+.env
+.env.*

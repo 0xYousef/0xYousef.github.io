@@ -1,44 +1,12 @@
-
- <div class="certificates"> 
-    @for (certificate of certifications; track certificate.title){
-    <div class="certificate-row" >
-        <div class="certificate-info" >
-        <h3>{{certificate.title}}</h3>
-        <p><strong>Foundation:</strong> {{certificate.company}}</p>
-        <p><strong>Issued:</strong> {{certificate.issued}}</p>
-        </div>
-        <a href="{{certificate.link}}" class="view-btn" target="_blank">View</a>
-    </div>
-    }
-    <div class="certificate-row" >
-        <div class="certificate-info" >
-        <h3>ISTQB</h3>
-        <p><strong>Foundation:</strong> ISTQB Foundation</p>
-        <p><strong>Issued:</strong> 3-11-2022</p>
-        </div>
-        <a href="#" class="view-btn" target="_blank">View</a>
-    </div>
-    <div class="certificate-row" >
-        <div class="certificate-info" >
-        <h3>ISTQB</h3>
-        <p><strong>Foundation:</strong> ISTQB Foundation</p>
-        <p><strong>Issued:</strong> 3-11-2022</p>
-        </div>
-        <a href="#" class="view-btn" target="_blank">View</a>
-    </div><div class="certificate-row" >
-        <div class="certificate-info" >
-        <h3>ISTQB</h3>
-        <p><strong>Foundation:</strong> ISTQB Foundation</p>
-        <p><strong>Issued:</strong> 3-11-2022</p>
-        </div>
-        <a href="#" class="view-btn" target="_blank">View</a>
-    </div>
-    <div class="certificate-row" >
-        <div class="certificate-info" >
-        <h3>ISTQB</h3>
-        <p><strong>Foundation:</strong> ISTQB Foundation</p>
-        <p><strong>Issued:</strong> 3-11-2022</p>
-        </div>
-        <a href="#" class="view-btn" target="_blank">View</a>
-    </div>
+<div class="mx-auto grid w-full max-w-[1000px] grid-cols-2 gap-5 max-[900px]:grid-cols-1">
+  @for (certificate of allCertificates; track $index) {
+    <article class="card card-hover flex items-center justify-between gap-4 px-6 py-5 text-left max-[500px]:flex-col max-[500px]:text-center">
+      <div class="min-w-0">
+        <h4 class="text-[19px] font-bold text-white">{{ certificate.title }}</h4>
+        <p class="mt-1 text-[14px] text-[#aaa]">{{ certificate.company }}</p>
+        <p class="mt-2 text-[13px] text-[#777]">Issued {{ certificate.issued }}</p>
+      </div>
+      <a href="{{ certificate.link }}" class="btn-primary btn-sm shrink-0" target="_blank" rel="noopener">View</a>
+    </article>
+  }
 </div>

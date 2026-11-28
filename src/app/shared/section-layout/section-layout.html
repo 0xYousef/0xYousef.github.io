@@ -1,14 +1,36 @@
-<section class="section" c>
-  @if (title) {
-    <h2 class="section-title">{{ title }}</h2>
-    }
-  @if (subtitle) {
-    <h3 class="section-subtitle">{{ subtitle }}</h3>
+<section
+  class="relative isolate flex w-full flex-col items-center gap-2.5 overflow-hidden bg-black px-[1%] text-center text-white"
+  [class]="hasHeader ? 'py-16 max-[600px]:py-12' : ''"
+  [class.spotlight]="!!title"
+>
+  @if (hasHeader) {
+    <header class="mb-6 flex max-w-[680px] flex-col items-center px-4" appReveal>
+      @if (eyebrow) {
+        <p class="eyebrow">{{ eyebrow }}</p>
+      }
+      @if (title) {
+        <h2
+          class="mt-2 text-[clamp(2.2rem,5vw,3.25rem)] leading-[1.1] font-bold tracking-[-0.02em] text-white"
+        >
+          {{ title }}
+        </h2>
+      }
+      @if (subtitle) {
+        <h3
+          class="mt-2 text-[clamp(1.6rem,3.5vw,2.25rem)] leading-[1.15] font-bold tracking-[-0.01em] text-white"
+        >
+          {{ subtitle }}
+        </h3>
+      }
+      <span class="mt-4 block h-[3px] w-12 rounded-full bg-linear-to-r from-brand to-brand-light" aria-hidden="true"></span>
+      @if (description) {
+        <p class="mt-5 max-w-[600px] text-[16px] leading-[1.7] text-[#aaa] max-[600px]:text-[15px]">
+          {{ description }}
+        </p>
+      }
+    </header>
   }
-  @if (description) {
-    <p class="section-description">{{ description }}</p>
-  }
-  <div class="section-body">
-  <ng-content></ng-content>
+  <div class="relative z-1 flex w-full flex-col items-center" appReveal>
+    <ng-content></ng-content>
   </div>
 </section>

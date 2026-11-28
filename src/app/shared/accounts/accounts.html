@@ -1,9 +1,15 @@
-<div class="social-icons">
+<div
+  class="my-2.5 flex items-center gap-3 max-[1024px]:gap-2.5 max-[768px]:justify-center max-[768px]:gap-2 max-[480px]:gap-1.5"
+>
   @for (account of accounts; track account) {
-    <a [href]="account.link" target="_blank">
+    <a
+      class="group flex size-[50px] items-center justify-center rounded-full transition-transform duration-300 hover:scale-110 max-[1024px]:size-10"
+      [href]="account.link"
+      target="_blank"
+    >
       <img
-        class="social-icon-img" 
-        [src]="readIcon(account.icon)"
+        class="size-[50px] object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100 max-[1024px]:size-10"
+        [src]="account.icon | icon: 50"
         [alt]="account.name"
       />
     </a>

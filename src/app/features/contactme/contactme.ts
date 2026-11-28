@@ -7,7 +7,6 @@ import { Form } from './form/form';
   selector: 'app-contactme',
   imports: [PageLayout, SectionLayout,Form],
   templateUrl: './contactme.html',
-  styleUrl: './contactme.css',
 })
 export class Contactme {
 

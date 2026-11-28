@@ -1,12 +1,12 @@
 import { Component, Input } from '@angular/core';
 import { Volunteer } from '../../../models/aboutme.model';
+import { ImagePipe } from '../../../shared/pipes/asset.pipe';
 
 @Component({
   selector: 'app-volunteers',
-  imports: [],
+  imports: [ImagePipe],
   standalone: true,
   templateUrl: './volunteers.html',
-  styleUrl: './volunteers.css',
 })
 export class Volunteers {
   @Input({required:true})volunteers!: Volunteer[]
