@@ -11,10 +11,10 @@
         alt=""
       />
       <span class="min-w-0">
-        <span class="block font-sans text-[17px] leading-snug font-bold text-white transition-colors group-hover:text-brand">
+        <span class="block font-sans text-[17px] leading-snug font-bold text-fg transition-colors group-hover:text-accent">
           {{ Volunteer.title }}
         </span>
-        <span class="mt-1 block font-sans text-[14px] text-[#aaa]">{{ Volunteer.company }}</span>
+        <span class="mt-1 block font-sans text-[14px] text-muted">{{ Volunteer.company }}</span>
       </span>
     </button>
   }
@@ -25,14 +25,14 @@
       (click)="closePopup()"
     >
       <div
-        class="relative w-full max-w-[600px] animate-slide-up rounded-2xl border border-white/10 bg-[#111] p-8 text-left text-white shadow-[0_0_60px_rgba(245,157,26,0.2)] max-[600px]:p-5"
+        class="relative w-full max-w-[600px] animate-slide-up rounded-2xl border border-fg/10 bg-elev p-8 text-left text-fg shadow-[0_0_60px_rgba(245,157,26,0.2)] max-[600px]:p-5"
         role="dialog"
         aria-modal="true"
         [attr.aria-label]="selectedVolunteer.title"
         (click)="$event.stopPropagation()"
       >
         <button
-          class="absolute top-4 right-4 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-transparent font-sans text-[20px] text-[#aaa] transition-colors hover:border-brand hover:text-brand"
+          class="absolute top-4 right-4 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-fg/10 bg-transparent font-sans text-[20px] text-muted transition-colors hover:border-brand hover:text-accent"
           type="button"
           aria-label="Close"
           (click)="closePopup()"
@@ -48,13 +48,13 @@
           />
           <div>
             <h4 class="text-[20px] leading-snug font-bold">{{ selectedVolunteer.title }}</h4>
-            <p class="mt-1 text-[14px] text-brand">{{ selectedVolunteer.company }}</p>
+            <p class="mt-1 text-[14px] text-accent">{{ selectedVolunteer.company }}</p>
           </div>
         </div>
 
         <span class="chip">{{ selectedVolunteer.duration.start }} - {{ selectedVolunteer.duration.end }}</span>
 
-        <p class="mt-4 text-[15px] leading-[1.7] text-[#bbb]">{{ selectedVolunteer.description }}</p>
+        <p class="mt-4 text-[15px] leading-[1.7] text-fg-4">{{ selectedVolunteer.description }}</p>
 
         @if (selectedVolunteer.skills.length > 0) {
           <p class="eyebrow mt-6 mb-3">Skills</p>

@@ -4,90 +4,17 @@
   >Skip to content</a
 >
 
-<nav
-  class="relative flex h-[72px] items-center justify-between gap-6 border-b px-[50px] text-white transition-[background-color,border-color,box-shadow] duration-300 max-[1200px]:px-5"
+<div
+  class="relative flex h-[72px] items-center justify-between gap-6 border-b px-[50px] text-fg transition-[background-color,border-color,box-shadow] duration-300 max-[1200px]:px-5 max-[480px]:gap-2 max-[480px]:px-3.5"
   [class]="
-    scrolled() || menuOpen()
-      ? 'border-white/10 bg-black/85 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md'
-      : 'border-transparent bg-black/60 backdrop-blur-sm'
+    scrolled()
+      ? 'border-line bg-card/85 shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-md'
+      : 'border-transparent bg-page/70 backdrop-blur-sm'
   "
-  aria-label="Main"
 >
   <app-brand class="shrink-0" />
-
-  <!-- Desktop links -->
-  <ul class="m-0 flex list-none items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 max-[1200px]:hidden">
-    @for (link of links; track link.path) {
-      <li>
-        <a
-          class="block rounded-full px-4 py-2 text-[14px] font-medium whitespace-nowrap text-[#bbb] no-underline transition-colors duration-200 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-brand [&.active]:bg-brand/15 [&.active]:text-brand"
-          [routerLink]="link.path"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-          >{{ link.label }}</a
-        >
-      </li>
-    }
-  </ul>
-
-  <!-- Actions -->
-  <div class="flex shrink-0 items-center gap-3">
-    <a routerLink="/contact-me" class="btn-primary btn-sm max-[480px]:hidden">Hire Me</a>
-    <button
-      class="hidden size-10 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-xl border border-white/10 bg-white/[0.03] transition-colors hover:border-brand/50 max-[1200px]:flex"
-      type="button"
-      [attr.aria-expanded]="menuOpen()"
-      aria-controls="mobile-menu"
-      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
-      (click)="toggleMenu()"
-    >
-      <span
-        class="block h-0.5 w-5 rounded-full bg-white transition-transform duration-300"
-        [class]="menuOpen() ? 'translate-y-[3.5px] rotate-45' : ''"
-      ></span>
-      <span
-        class="block h-0.5 w-5 rounded-full bg-white transition-transform duration-300"
-        [class]="menuOpen() ? '-translate-y-[3.5px] -rotate-45' : ''"
-      ></span>
-    </button>
+  <div class="flex shrink-0 items-center gap-3 max-[480px]:gap-2">
+    <app-theme-toggle />
+    <a routerLink="/contact-me" class="btn-primary btn-sm max-[480px]:px-3">Hire Me</a>
   </div>
-</nav>
-
-<!-- Mobile menu -->
-@if (menuOpen()) {
-  <div
-    class="fixed inset-x-0 top-[72px] bottom-0 z-999 animate-fade-in bg-black/60 backdrop-blur-sm min-[1201px]:hidden"
-    (click)="closeMenu()"
-  >
-    <div
-      id="mobile-menu"
-      class="card mx-3 mt-3 animate-slide-down bg-[#0d0d0d] p-2 shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
-      (click)="$event.stopPropagation()"
-    >
-      <ul class="m-0 list-none p-0">
-        @for (link of links; track link.path) {
-          <li>
-            <a
-              class="flex items-center justify-between rounded-xl px-4 py-3.5 text-[16px] font-medium text-[#ddd] no-underline transition-colors hover:bg-white/5 hover:text-white [&.active]:bg-brand/10 [&.active]:text-brand"
-              [routerLink]="link.path"
-              routerLinkActive="active"
-              #rla="routerLinkActive"
-              ariaCurrentWhenActive="page"
-              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-              (click)="closeMenu()"
-            >
-              {{ link.label }}
-              @if (rla.isActive) {
-                <span class="size-2 rounded-full bg-brand" aria-hidden="true"></span>
-              }
-            </a>
-          </li>
-        }
-      </ul>
-      <div class="mt-2 border-t border-white/10 p-2 pt-3">
-        <a routerLink="/contact-me" class="btn-primary w-full" (click)="closeMenu()">Hire Me</a>
-      </div>
-    </div>
-  </div>
-}
+</div>

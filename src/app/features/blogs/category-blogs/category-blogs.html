@@ -2,12 +2,12 @@
   <app-section-layout eyebrow="Library" title="All Posts">
     <div class="section-content">
       <div
-        class="card sticky top-24 z-100 mx-auto mb-6 flex w-full max-w-[860px] flex-wrap items-center justify-center gap-3 bg-black/70 p-3 backdrop-blur-md max-[768px]:flex-col max-[768px]:items-stretch"
+        class="card sticky top-24 z-100 mx-auto mb-6 flex w-full max-w-[860px] flex-wrap items-center justify-center gap-3 bg-page/70 p-3 backdrop-blur-md max-[768px]:flex-col max-[768px]:items-stretch"
       >
         <div
           class="relative w-full min-w-[200px] flex-1"
         >
-          <svg class="pointer-events-none absolute top-1/2 left-[15px] size-[18px] -translate-y-1/2 text-brand " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <svg class="pointer-events-none absolute top-1/2 left-[15px] size-[18px] -translate-y-1/2 text-accent " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <input
             type="search"
             class="form-field py-3 pr-[70px] pl-[44px] [&::-webkit-search-cancel-button]:hidden"
@@ -19,7 +19,7 @@
           />
           @if (searchTerm) {
             <button
-              class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md px-2 py-1 font-sans text-[13px] text-[#aaa] hover:bg-white/10 hover:text-white "
+              class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md px-2 py-1 font-sans text-[13px] text-muted hover:bg-fg/10 hover:text-fg "
               type="button"
               (click)="clearSearch()"
             >
@@ -30,7 +30,7 @@
 
         <div class="relative min-w-[200px] max-[768px]:min-w-full">
           <select
-            class="form-field bg-select-arrow cursor-pointer appearance-none py-3 pr-11 [&>option]:bg-[#111]"
+            class="form-field bg-select-arrow cursor-pointer appearance-none py-3 pr-11 [&>option]:bg-elev"
             [ngModel]="activeFilter"
             (ngModelChange)="activeFilter = $event; filterBlogs()"
             aria-label="Filter by category"
@@ -41,10 +41,10 @@
           </select>
         </div>
       </div>
-      <p class="mb-6 text-[14px] text-[#888]" aria-live="polite">
+      <p class="mb-6 text-[14px] text-subtle" aria-live="polite">
         {{ filteredBlogs.length }} {{ filteredBlogs.length === 1 ? 'post' : 'posts' }}
         @if (searchTerm.trim()) {
-          matching "<span class="text-brand">{{ searchTerm.trim() }}</span>"
+          matching "<span class="text-accent">{{ searchTerm.trim() }}</span>"
         }
       </p>
       <div>
@@ -57,8 +57,8 @@
             }
           } @else {
             <div class="card col-span-full p-10 text-center">
-              <p class="text-[18px] text-white">No posts found</p>
-              <p class="mt-2 text-[14px] text-[#888]">Try another word, or clear the search and filter.</p>
+              <p class="text-[18px] text-fg">No posts found</p>
+              <p class="mt-2 text-[14px] text-subtle">Try another word, or clear the search and filter.</p>
             </div>
           }
         </div>

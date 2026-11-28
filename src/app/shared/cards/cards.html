@@ -9,13 +9,13 @@
       [alt]="blog.title"
       loading="lazy"
     />
-    <span class="absolute top-3 left-3 chip-brand bg-black/70 backdrop-blur-sm">{{ blog.postType === 'project' ? 'Project' : 'Article' }}</span>
+    <span class="absolute top-3 left-3 chip-brand bg-black/70 text-brand-light backdrop-blur-sm">{{ blog.postType === 'project' ? 'Project' : 'Article' }}</span>
   </div>
 
   <div class="flex flex-1 flex-col p-5 max-[600px]:p-4">
-    <p class="mb-1.5 truncate text-[12px] font-medium tracking-[1.5px] text-brand uppercase">{{ blog.field }}</p>
+    <p class="mb-1.5 truncate text-[12px] font-medium tracking-[1.5px] text-accent uppercase">{{ blog.field }}</p>
     <h3
-      class="mb-1 line-clamp-2 min-h-[2.6em] text-[1.15rem] leading-[1.3] font-bold text-white max-[600px]:min-h-0 max-[600px]:text-[1.05rem]"
+      class="mb-1 line-clamp-2 min-h-[2.6em] text-[1.15rem] leading-[1.3] font-bold text-fg max-[600px]:min-h-0 max-[600px]:text-[1.05rem]"
     >
       {{ blog.title }}
     </h3>
@@ -25,10 +25,10 @@
         <span class="chip px-2.5 py-0.5 text-[12px]">{{ tag }}</span>
       }
       @if (extraTagsCount > 0) {
-        <span class="chip shrink-0 px-2.5 py-0.5 text-[12px] text-white">+{{ extraTagsCount }}</span>
+        <span class="chip shrink-0 px-2.5 py-0.5 text-[12px] text-fg">+{{ extraTagsCount }}</span>
       }
     </div>
 
-    <span class="mt-auto pt-4 text-[13px] text-[#888]">Updated {{ blog.last_modified }}</span>
+    <span class="mt-auto pt-4 text-[13px] text-subtle">Updated {{ blog.last_modified }}</span>
   </div>
 </article>

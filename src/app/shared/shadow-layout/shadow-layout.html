@@ -5,13 +5,13 @@
       (click)="closeDialog()"
     >
       <div
-        class="relative w-full max-w-[600px] animate-slide-up rounded-2xl border border-white/10 bg-[#111] p-8 text-left text-white shadow-[0_0_60px_rgba(245,157,26,0.2)] max-[600px]:p-5"
+        class="relative w-full max-w-[600px] animate-slide-up rounded-2xl border border-fg/10 bg-elev p-8 text-left text-fg shadow-[0_0_60px_rgba(245,157,26,0.2)] max-[600px]:p-5"
         role="dialog"
         aria-modal="true"
         (click)="$event.stopPropagation()"
       >
         <button
-          class="absolute top-4 right-4 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-transparent font-sans text-[20px] text-[#aaa] transition-colors hover:border-brand hover:text-brand"
+          class="absolute top-4 right-4 flex size-9 cursor-pointer items-center justify-center rounded-lg border border-fg/10 bg-transparent font-sans text-[20px] text-muted transition-colors hover:border-brand hover:text-accent"
           type="button"
           aria-label="Close"
           (click)="closeDialog()"

@@ -1,5 +1,5 @@
 <section
-  class="relative isolate flex w-full flex-col items-center gap-2.5 overflow-hidden bg-black px-[1%] text-center text-white"
+  class="relative isolate flex w-full flex-col items-center gap-2.5 overflow-hidden bg-page px-[1%] text-center text-fg"
   [class]="hasHeader ? 'py-16 max-[600px]:py-12' : ''"
   [class.spotlight]="!!title"
 >
@@ -10,21 +10,21 @@
       }
       @if (title) {
         <h2
-          class="mt-2 text-[clamp(2.2rem,5vw,3.25rem)] leading-[1.1] font-bold tracking-[-0.02em] text-white"
+          class="mt-2 text-[clamp(2.2rem,5vw,3.25rem)] leading-[1.1] font-bold tracking-[-0.02em] text-fg"
         >
           {{ title }}
         </h2>
       }
       @if (subtitle) {
         <h3
-          class="mt-2 text-[clamp(1.6rem,3.5vw,2.25rem)] leading-[1.15] font-bold tracking-[-0.01em] text-white"
+          class="mt-2 text-[clamp(1.6rem,3.5vw,2.25rem)] leading-[1.15] font-bold tracking-[-0.01em] text-fg"
         >
           {{ subtitle }}
         </h3>
       }
       <span class="mt-4 block h-[3px] w-12 rounded-full bg-linear-to-r from-brand to-brand-light" aria-hidden="true"></span>
       @if (description) {
-        <p class="mt-5 max-w-[600px] text-[16px] leading-[1.7] text-[#aaa] max-[600px]:text-[15px]">
+        <p class="mt-5 max-w-[600px] text-[16px] leading-[1.7] text-muted max-[600px]:text-[15px]">
           {{ description }}
         </p>
       }

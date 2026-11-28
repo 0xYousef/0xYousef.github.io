@@ -5,7 +5,7 @@
       <div>
         <h4 class="text-[20px] leading-snug font-bold">{{ details?.title }}</h4>
         <a
-          class="mt-1 inline-block text-[14px] text-brand no-underline hover:text-brand-light"
+          class="mt-1 inline-block text-[14px] text-accent no-underline hover:text-accent-soft"
           [href]="details?.company?.link"
           target="_blank"
           rel="noopener"
@@ -21,13 +21,13 @@
         { label: 'Location', value: details?.location },
         { label: 'Type', value: details?.employmentType }
       ]; track row.label) {
-        <div class="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-          <dt class="text-[11px] tracking-[1.5px] text-brand uppercase">{{ row.label }}</dt>
-          <dd class="mt-1 text-[14px] text-[#ddd]">{{ row.value }}</dd>
+        <div class="rounded-xl border border-fg/10 bg-fg/[0.03] px-4 py-3">
+          <dt class="text-[11px] tracking-[1.5px] text-accent uppercase">{{ row.label }}</dt>
+          <dd class="mt-1 text-[14px] text-fg-2">{{ row.value }}</dd>
         </div>
       }
     </dl>
 
-    <p class="mt-5 text-[15px] leading-[1.7] text-[#bbb]">{{ details?.description }}</p>
+    <p class="mt-5 text-[15px] leading-[1.7] text-fg-4">{{ details?.description }}</p>
   </div>
 </app-shadow-layout>

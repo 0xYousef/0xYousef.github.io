@@ -1,19 +1,19 @@
-<section class="spotlight relative isolate w-full overflow-hidden border-b border-white/10 bg-black px-[10%] pt-14 pb-12 max-[600px]:px-5 max-[600px]:pt-10">
+<section class="spotlight relative isolate w-full overflow-hidden border-b border-fg/10 bg-page px-[10%] pt-14 pb-12 max-[600px]:px-5 max-[600px]:pt-10">
   <div class="mx-auto flex max-w-[1000px] flex-col gap-5">
     <button class="btn-secondary btn-sm w-fit" type="button" (click)="goBack()">
       Back
     </button>
     @if (blog) {
     <div class="flex min-w-0 items-center gap-2.5">
-      <span class="eyebrow cursor-pointer hover:text-brand-light" (click)="goToType(blog.postType)">
+      <span class="eyebrow cursor-pointer hover:text-accent-soft" (click)="goToType(blog.postType)">
         {{ blog.postType }}
       </span>
-      <span class="text-[#555]">/</span>
-      <span class="truncate text-[14px] text-[#999]">{{ blog.title }}</span>
+      <span class="text-faint-2">/</span>
+      <span class="truncate text-[14px] text-muted-2">{{ blog.title }}</span>
     </div>
 
-    <h1 class="m-0 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.12] font-bold tracking-[-0.02em] text-white">{{ blog.title }}</h1>
-    <p class="max-w-[720px] text-[17px] leading-[1.7] text-[#aaa]">{{ blog.description }}</p>
+    <h1 class="m-0 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.12] font-bold tracking-[-0.02em] text-fg">{{ blog.title }}</h1>
+    <p class="max-w-[720px] text-[17px] leading-[1.7] text-muted">{{ blog.description }}</p>
 
     <div class="flex flex-wrap gap-2">
       @for (tag of blog.tags; track tag) {
@@ -21,42 +21,42 @@
       }
     </div>
     } @else if (notFound) {
-      <h1 class="m-0 text-[36px] text-white max-[900px]:text-[28px]">Post not found</h1>
-      <p class="text-[16px] text-[#ccc]">This post may have been moved or removed. Try searching for it instead.</p>
+      <h1 class="m-0 text-[36px] text-fg max-[900px]:text-[28px]">Post not found</h1>
+      <p class="text-[16px] text-fg-3">This post may have been moved or removed. Try searching for it instead.</p>
     }
   </div>
 </section>
 
 <main
-  class="flex items-start justify-between gap-[60px] bg-black px-[10%] py-12 max-[600px]:px-5 max-[900px]:w-full max-[900px]:flex-col max-[900px]:justify-center max-[900px]:gap-10"
+  class="flex items-start justify-between gap-[60px] bg-page px-[10%] py-12 max-[600px]:px-5 max-[900px]:w-full max-[900px]:flex-col max-[900px]:justify-center max-[900px]:gap-10"
 >
   <article
-    class="flex flex-3 flex-col gap-5 leading-[1.6] text-[#ccc] max-[900px]:mx-auto max-[900px]:my-2.5 max-[900px]:w-full"
+    class="flex flex-3 flex-col gap-5 leading-[1.6] text-fg-3 max-[900px]:mx-auto max-[900px]:my-2.5 max-[900px]:w-full"
   >
     @if (loading) {
-      <p class="text-[18px] text-[#ccc]">Loading content...</p>
+      <p class="text-[18px] text-fg-3">Loading content...</p>
     } @else {
       @for (section of sections; track $index) {
         @switch (section.type) {
           @case ('heading') {
-            <h2 class="mt-8 scroll-mt-[100px] text-[26px] leading-tight font-bold text-white before:mb-3 before:block before:h-[3px] before:w-8 before:rounded-full before:bg-brand" [id]="section.id">
+            <h2 class="mt-8 scroll-mt-[100px] text-[26px] leading-tight font-bold text-fg before:mb-3 before:block before:h-[3px] before:w-8 before:rounded-full before:bg-brand" [id]="section.id">
               {{ section.text }}
             </h2>
           }
           @case ('p') {
-            <p class="text-[17px] leading-[1.8] text-[#bbb]">{{ section.text }}</p>
+            <p class="text-[17px] leading-[1.8] text-fg-4">{{ section.text }}</p>
           }
           @case ('list') {
-            <ul class="pl-6 text-[16px] leading-[1.7] text-[#bbb] marker:text-brand">
+            <ul class="pl-6 text-[16px] leading-[1.7] text-fg-4 marker:text-accent">
               @for (item of section.items; track $index) {
                 <li class="mb-[15px]">{{ item }}</li>
               }
             </ul>
           }
           @case ('code') {
-            <div class="card overflow-hidden bg-[#0d0d0d]">
-              <div class="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2">
-                <span class="font-[family-name:monospace] text-[14px] text-brand">{{ section.language }}</span>
+            <div class="card overflow-hidden bg-elev-2">
+              <div class="flex items-center justify-between border-b border-fg/10 bg-fg/[0.03] px-4 py-2">
+                <span class="font-[family-name:monospace] text-[14px] text-accent">{{ section.language }}</span>
                 <button
                   class="btn-secondary btn-sm min-w-[76px] px-3 py-1"
                   type="button"
@@ -67,27 +67,27 @@
                 </button>
               </div>
               <pre
-                class="m-0 overflow-x-auto bg-transparent p-4 text-[14px] leading-[1.6] text-brand-light"
+                class="m-0 overflow-x-auto bg-transparent p-4 text-[14px] leading-[1.6] text-code"
               ><code class="font-[family-name:monospace]">{{ section.snippet }}</code></pre>
             </div>
           }
           @case ('image') {
             <figure>
               <img
-                class="mx-auto my-2.5 block w-4/5 max-w-[90%] rounded-2xl border border-white/10 max-[900px]:w-full max-[900px]:max-w-full"
+                class="mx-auto my-2.5 block w-4/5 max-w-[90%] rounded-2xl border border-fg/10 max-[900px]:w-full max-[900px]:max-w-full"
                 [src]="section.url | image: 900"
                 [alt]="section.caption || ''"
                 loading="lazy"
               />
               @if (section.caption) {
-                <figcaption class="mt-2 text-center text-[14px] text-[#888]">{{ section.caption }}</figcaption>
+                <figcaption class="mt-2 text-center text-[14px] text-subtle">{{ section.caption }}</figcaption>
               }
             </figure>
           }
         }
       } @empty {
         @if (!notFound) {
-          <p class="text-[18px] text-[#ccc]">This post has no content yet.</p>
+          <p class="text-[18px] text-fg-3">This post has no content yet.</p>
         }
       }
     }
@@ -95,26 +95,26 @@
 
   <aside class="sticky top-[100px] flex flex-1 flex-col gap-5 self-start max-[900px]:hidden">
     <button
-      class="form-field flex cursor-pointer items-center justify-between py-2.5 text-left text-[14px] text-[#888] hover:border-brand/50 hover:text-white"
+      class="form-field flex cursor-pointer items-center justify-between py-2.5 text-left text-[14px] text-subtle hover:border-brand/50 hover:text-fg"
       type="button"
       (click)="openSearch()"
     >
       Search the site...
-      <svg class="size-[18px] text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <svg class="size-[18px] text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
     </button>
 
     <nav class="card flex flex-col gap-2.5 p-5" aria-label="Contents">
       <p class="eyebrow mb-1">Contents</p>
       @for (heading of headings; track heading.id) {
         <button
-          class="cursor-pointer border-none bg-transparent text-left font-sans text-[14px] text-[#ccc] hover:text-brand"
+          class="cursor-pointer border-none bg-transparent text-left font-sans text-[14px] text-fg-3 hover:text-accent"
           type="button"
           (click)="scrollTo(heading.id)"
         >
           {{ heading.text }}
         </button>
       } @empty {
-        <p class="text-[14px] text-[#777]">No sections</p>
+        <p class="text-[14px] text-faint">No sections</p>
       }
     </nav>
   </aside>

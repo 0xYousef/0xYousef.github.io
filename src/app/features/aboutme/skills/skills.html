@@ -7,11 +7,11 @@
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-baseline justify-between gap-2">
-            <span class="truncate text-[16px] font-semibold text-white">{{ skill.title }}</span>
-            <span class="text-[13px] font-semibold text-brand">{{ skill.progress }}%</span>
+            <span class="truncate text-[16px] font-semibold text-fg">{{ skill.title }}</span>
+            <span class="text-[13px] font-semibold text-accent">{{ skill.progress }}%</span>
           </div>
           <div
-            class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/10"
+            class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-fg/10"
             role="progressbar"
             [attr.aria-label]="skill.title"
             [attr.aria-valuenow]="skill.progress"

@@ -4,18 +4,18 @@
     (click)="close()"
   >
     <div
-      class="flex max-h-[76vh] w-full max-w-[640px] animate-slide-up flex-col overflow-hidden rounded-2xl border border-brand/40 bg-[#111] text-left font-sans shadow-[0_0_40px_#f59d1a40] max-[600px]:max-h-[calc(100dvh-2rem)]"
+      class="flex max-h-[76vh] w-full max-w-[640px] animate-slide-up flex-col overflow-hidden rounded-2xl border border-brand/40 bg-elev text-left font-sans shadow-[0_0_40px_#f59d1a40] max-[600px]:max-h-[calc(100dvh-2rem)]"
       role="dialog"
       aria-modal="true"
       aria-label="Search the site"
       (click)="$event.stopPropagation()"
     >
       <!-- Input -->
-      <div class="flex items-center gap-3 border-b border-white/10 px-4">
-        <svg class="size-5 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <div class="flex items-center gap-3 border-b border-fg/10 px-4">
+        <svg class="size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input
           #searchInput
-          class="h-14 min-w-0 flex-1 bg-transparent font-sans text-[17px] text-white outline-none placeholder:text-[#888]"
+          class="h-14 min-w-0 flex-1 bg-transparent font-sans text-[17px] text-fg outline-none placeholder:text-subtle"
           type="text"
           placeholder="Search posts and services..."
           aria-label="Search"
@@ -30,7 +30,7 @@
         />
         @if (query()) {
           <button
-            class="cursor-pointer rounded-md px-2 py-1 font-sans text-[13px] text-[#aaa] hover:bg-white/10 hover:text-white"
+            class="cursor-pointer rounded-md px-2 py-1 font-sans text-[13px] text-muted hover:bg-fg/10 hover:text-fg"
             type="button"
             (click)="clear()"
           >
@@ -38,7 +38,7 @@
           </button>
         }
         <button
-          class="cursor-pointer rounded-md border border-white/15 px-2 py-1 font-sans text-[12px] text-[#aaa] hover:border-brand hover:text-brand"
+          class="cursor-pointer rounded-md border border-fg/15 px-2 py-1 font-sans text-[12px] text-muted hover:border-brand hover:text-accent"
           type="button"
           aria-label="Close search"
           (click)="close()"
@@ -50,13 +50,13 @@
       <!-- Results -->
       <div #resultList id="site-search-results" class="flex-1 overflow-y-auto p-2" role="listbox">
         @for (group of groups(); track group.kind) {
-          <div class="px-3 pt-3 pb-1.5 text-[11px] font-bold tracking-[1.5px] text-[#777] uppercase">
+          <div class="px-3 pt-3 pb-1.5 text-[11px] font-bold tracking-[1.5px] text-faint uppercase">
             {{ group.label }}
           </div>
           @for (entry of group.items; track entry.index) {
             <button
               class="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left font-sans transition-colors"
-              [class]="entry.index === active() ? 'bg-brand/15' : 'hover:bg-white/5'"
+              [class]="entry.index === active() ? 'bg-brand/15' : 'hover:bg-fg/5'"
               type="button"
               role="option"
               [id]="'site-search-option-' + entry.index"
@@ -67,43 +67,43 @@
             >
               <span
                 class="flex size-9 shrink-0 items-center justify-center rounded-lg text-[12px] font-bold"
-                [class]="entry.index === active() ? 'bg-brand text-black' : 'bg-white/8 text-brand'"
+                [class]="entry.index === active() ? 'bg-brand text-black' : 'bg-fg/8 text-accent'"
               >
                 {{ entry.item.kind === 'Blog' ? 'B' : 'S' }}
               </span>
               <span class="min-w-0 flex-1">
-                <span class="line-clamp-2 block text-[15px] font-medium text-white">
-                  @for (seg of highlight(entry.item.title); track $index) {<span [class]="seg.match ? 'text-brand' : ''">{{ seg.text }}</span>}
+                <span class="line-clamp-2 block text-[15px] font-medium text-fg">
+                  @for (seg of highlight(entry.item.title); track $index) {<span [class]="seg.match ? 'text-accent' : ''">{{ seg.text }}</span>}
                 </span>
-                <span class="block truncate text-[13px] text-[#999]">
-                  @for (seg of highlight(entry.item.subtitle); track $index) {<span [class]="seg.match ? 'text-brand-soft' : ''">{{ seg.text }}</span>}
+                <span class="block truncate text-[13px] text-muted-2">
+                  @for (seg of highlight(entry.item.subtitle); track $index) {<span [class]="seg.match ? 'text-accent-soft' : ''">{{ seg.text }}</span>}
                 </span>
               </span>
               @if (entry.index === active()) {
-                <span class="shrink-0 text-[12px] text-[#888] max-[600px]:hidden">Enter</span>
+                <span class="shrink-0 text-[12px] text-subtle max-[600px]:hidden">Enter</span>
               }
             </button>
           }
         } @empty {
           <div class="px-4 py-12 text-center">
-            <p class="text-[16px] text-white">No results for "{{ query() }}"</p>
-            <p class="mt-1.5 text-[14px] text-[#888]">Try a technology like "Angular" or "Kafka".</p>
+            <p class="text-[16px] text-fg">No results for "{{ query() }}"</p>
+            <p class="mt-1.5 text-[14px] text-subtle">Try a technology like "Angular" or "Kafka".</p>
           </div>
         }
       </div>
 
       <!-- Footer -->
       <div
-        class="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 text-[12px] text-[#777]"
+        class="flex items-center justify-between gap-3 border-t border-fg/10 px-4 py-2.5 text-[12px] text-faint"
       >
         <span class="max-[600px]:hidden">
-          <kbd class="rounded border border-white/15 px-1.5 py-0.5 font-sans">Up</kbd>
-          <kbd class="rounded border border-white/15 px-1.5 py-0.5 font-sans">Down</kbd> to move,
-          <kbd class="rounded border border-white/15 px-1.5 py-0.5 font-sans">Enter</kbd> to open
+          <kbd class="rounded border border-fg/15 px-1.5 py-0.5 font-sans">Up</kbd>
+          <kbd class="rounded border border-fg/15 px-1.5 py-0.5 font-sans">Down</kbd> to move,
+          <kbd class="rounded border border-fg/15 px-1.5 py-0.5 font-sans">Enter</kbd> to open
         </span>
         @if (blogMatchCount() > 0) {
           <button
-            class="ml-auto cursor-pointer font-sans text-[13px] font-semibold text-brand hover:text-brand-light"
+            class="ml-auto cursor-pointer font-sans text-[13px] font-semibold text-accent hover:text-accent-soft"
             type="button"
             (click)="seeAllBlogs()"
           >
