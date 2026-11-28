@@ -1,6 +1,6 @@
 /** Shared response helpers: CORS for the site's origins, short CDN caching, safe errors. */
 
-const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? 'https://0xyousef.github.io,http://localhost:4200,http://127.0.0.1:4200')
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? 'https://yousef-mohamed-swe.vercel.app,https://0xyousef.github.io,http://localhost:4200,http://127.0.0.1:4200')
   .split(',')
   .map((o) => o.trim().toLowerCase());
 

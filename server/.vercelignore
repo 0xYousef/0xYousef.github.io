@@ -1,0 +1,4 @@
+# Only api/ is deployed; keep local files and secrets out of uploads.
+.env*
+.vercel
+dev.mjs
