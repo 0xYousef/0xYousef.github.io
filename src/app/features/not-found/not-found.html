@@ -23,24 +23,27 @@
   >
     <span class="text-[clamp(6rem,22vw,12rem)] motion-safe:animate-float">4</span>
 
-    <span
-      class="relative grid size-[clamp(6.5rem,22vw,11.5rem)] place-items-center motion-safe:animate-float motion-safe:[animation-delay:-1.5s]"
-    >
-      <!-- spinning brand ring, like the one around the home-page photo -->
-      <span
-        class="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#f59d1a,#ffc75f,#ff9503,rgba(245,157,26,0.05)_70%,#f59d1a)] motion-safe:animate-spin-slow"
-      ></span>
-      <span
-        class="absolute inset-[6px] rounded-full bg-[radial-gradient(circle_at_50%_35%,var(--plate-1),var(--plate-2))] shadow-[0_0_60px_rgba(245,157,26,0.35)]"
-      ></span>
-      <!-- lost little planet with orbiting moons -->
-      <span class="relative size-[28%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffc75f,#ce800c)] shadow-[0_0_30px_rgba(245,157,26,0.6)]"></span>
-      <span
-        class="absolute top-1/2 left-1/2 -mt-1.5 -ml-1.5 size-3 rounded-full bg-brand-light [--orbit-r:clamp(2.2rem,7vw,3.8rem)] motion-safe:animate-orbit"
-      ></span>
-      <span
-        class="absolute top-1/2 left-1/2 -mt-1 -ml-1 size-2 rounded-full bg-fg/60 [--orbit-r:clamp(1.6rem,5vw,2.7rem)] motion-safe:animate-orbit motion-safe:[animation-direction:reverse] motion-safe:[animation-duration:4.5s]"
-      ></span>
+    <!-- The "0" is a magnifying glass, searching for the missing page -->
+    <span class="relative grid size-[clamp(6.5rem,22vw,11.5rem)] place-items-center">
+      <span class="nf-search relative block size-full">
+        <!-- handle -->
+        <span
+          class="absolute top-[78%] left-[78%] h-[14%] w-[46%] origin-left rotate-45 rounded-full bg-linear-to-r from-[#ce800c] to-[#f59d1a] shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+        ></span>
+        <!-- rim + glass -->
+        <span
+          class="absolute inset-0 overflow-hidden rounded-full border-[clamp(7px,1.6vw,12px)] border-brand bg-[radial-gradient(circle_at_50%_35%,var(--plate-1),var(--plate-2))] shadow-[0_0_60px_rgba(245,157,26,0.35),inset_0_0_30px_rgba(0,0,0,0.45)]"
+        >
+          <!-- magnified dot grid -->
+          <span class="absolute inset-0 bg-[radial-gradient(rgba(245,157,26,0.35)_1.5px,transparent_1.5px)] bg-size-[16px_16px] opacity-60"></span>
+          <!-- scan line -->
+          <span class="nf-scan absolute inset-x-0 top-0 h-[22%] bg-linear-to-b from-transparent via-brand/45 to-transparent"></span>
+          <!-- "nothing here" mark -->
+          <span class="absolute inset-0 grid place-items-center text-[clamp(2rem,7vw,3.6rem)] font-bold text-brand-light/90">?</span>
+          <!-- glass glint -->
+          <span class="absolute top-[14%] left-[18%] h-[18%] w-[34%] -rotate-30 rounded-full bg-white/15 blur-[2px]"></span>
+        </span>
+      </span>
     </span>
 
     <span class="text-[clamp(6rem,22vw,12rem)] motion-safe:animate-float motion-safe:[animation-delay:-3s]">4</span>
@@ -51,7 +54,7 @@
     id="nf-title"
     class="mt-2 text-[clamp(1.8rem,4.5vw,2.75rem)] font-bold text-fg motion-safe:animate-rise motion-safe:[animation-delay:180ms]"
   >
-    This page drifted off the map
+    We searched, but this page isn't here
   </h1>
   <p
     class="mt-3 max-w-[480px] text-[16px] leading-[1.7] text-muted motion-safe:animate-rise motion-safe:[animation-delay:240ms]"
@@ -60,6 +63,26 @@
     <code class="rounded-md border border-line bg-card px-1.5 py-0.5 font-mono text-[14px] break-all text-accent">{{ path }}</code>.
     It may have moved, or the link has a typo.
   </p>
+
+  <!-- A failed check, printed line by line -->
+  <div
+    class="mt-7 w-full max-w-[460px] overflow-hidden rounded-xl border border-line bg-elev-2 text-left font-mono text-[13px] leading-[1.75] shadow-(--shadow-card) motion-safe:animate-rise motion-safe:[animation-delay:280ms] max-[480px]:text-[12px]"
+    aria-hidden="true"
+  >
+    <div class="flex items-center gap-1.5 border-b border-line px-3.5 py-2">
+      <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+      <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+      <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+      <span class="ml-2 text-[11px] text-subtle">page.test</span>
+    </div>
+    <div class="px-4 py-3">
+      <p class="nf-line truncate text-fg-3 [--d:0.6s]"><span class="text-accent">$</span> GET {{ path }}</p>
+      <p class="nf-line text-muted [--d:1.3s]">&larr; HTTP/1.1 <span class="font-semibold text-accent">404 Not Found</span></p>
+      <p class="nf-line text-[#f87171] [--d:2s]">
+        &#10007; expected 200 OK, received 404<span class="nf-cursor ml-1 inline-block h-[1.05em] w-[0.55em] translate-y-[0.2em] bg-fg-3"></span>
+      </p>
+    </div>
+  </div>
 
   <div
     class="mt-8 flex flex-wrap justify-center gap-3 motion-safe:animate-rise motion-safe:[animation-delay:300ms] max-[480px]:w-full max-[480px]:max-w-[320px] max-[480px]:flex-col"

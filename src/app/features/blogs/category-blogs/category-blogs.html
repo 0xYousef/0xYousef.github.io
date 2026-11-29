@@ -49,14 +49,14 @@
       </p>
       <div>
         <div
-          class="mx-auto grid w-full max-w-[1400px] grid-cols-[repeat(4,minmax(280px,320px))] items-start justify-center gap-6 px-[6%] py-2.5 *:w-full *:min-w-0 max-[1400px]:grid-cols-3 max-[1024px]:grid-cols-2 max-[768px]:grid-cols-1"
+          class="mx-auto flex w-full max-w-[1400px] flex-wrap items-start justify-center gap-6 px-[6%] py-2.5 text-left *:w-[300px] *:min-w-0 max-[768px]:*:w-full max-[768px]:*:max-w-[420px]"
         >
           @if (filteredBlogs.length > 0) {
             @for (blog of filteredBlogs; track blog.id) {
               <app-cards [blog]="blog" />
             }
           } @else {
-            <div class="card col-span-full p-10 text-center">
+            <div class="card w-full! max-w-[640px]! p-10 text-center">
               <p class="text-[18px] text-fg">No posts found</p>
               <p class="mt-2 text-[14px] text-subtle">Try another word, or clear the search and filter.</p>
             </div>
