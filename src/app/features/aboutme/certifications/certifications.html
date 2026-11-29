@@ -1,12 +1,41 @@
-<div class="mx-auto grid w-full max-w-[1000px] grid-cols-2 gap-5 max-[900px]:grid-cols-1">
-  @for (certificate of allCertificates; track $index) {
-    <article class="card card-hover flex items-center justify-between gap-4 px-6 py-5 text-left max-[500px]:flex-col max-[500px]:text-center">
-      <div class="min-w-0">
-        <h4 class="text-[19px] font-bold text-fg">{{ certificate.title }}</h4>
-        <p class="mt-1 text-[14px] text-muted">{{ certificate.company }}</p>
-        <p class="mt-2 text-[13px] text-faint">Issued {{ certificate.issued }}</p>
+<ul class="m-0 mx-auto grid w-full max-w-[1000px] list-none grid-cols-2 gap-4 p-0 text-left max-[900px]:grid-cols-1">
+  @for (certificate of sorted; track $index) {
+    <li class="card card-hover group flex items-center gap-4 p-5 max-[480px]:p-4">
+      <!-- award tile -->
+      <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-brand/10 text-accent ring-1 ring-brand/25 transition-transform duration-300 group-hover:-rotate-6" aria-hidden="true">
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1" /></svg>
+      </span>
+
+      <div class="min-w-0 flex-1">
+        <h4 class="text-[16px] leading-snug font-bold text-fg">{{ certificate.title }}</h4>
+        @if (certificate.company) {
+          <p class="mt-0.5 text-[14px] leading-snug font-medium text-accent">{{ certificate.company }}</p>
+        }
+        @if (certificate.issued) {
+          <p class="mt-1 flex items-center gap-1.5 text-[12.5px] text-subtle">
+            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+            Issued {{ certificate.issued }}
+          </p>
+        }
+        @if (certificate.credentialId) {
+          <p class="mt-1 flex items-center gap-1.5 text-[12.5px] text-subtle">
+            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="12" r="2.5" /><path d="M14 10h4M14 14h3" /></svg>
+            Credential ID <span class="font-mono text-fg-3">{{ certificate.credentialId }}</span>
+          </p>
+        }
       </div>
-      <a href="{{ certificate.link }}" class="btn-primary btn-sm shrink-0" target="_blank" rel="noopener">View</a>
-    </article>
+
+      @if (certificate.link) {
+        <a
+          class="grid size-10 shrink-0 place-items-center rounded-full border border-line text-fg-3 transition-all duration-300 hover:border-brand hover:bg-brand hover:text-black"
+          [href]="certificate.link"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="'View ' + certificate.title + ' certificate (opens in a new tab)'"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+      }
+    </li>
   }
-</div>
+</ul>

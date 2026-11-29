@@ -14,6 +14,8 @@ export class SectionLayout {
   /** Section-level heading (h3). */
   @Input() subtitle?: string;
   @Input() description?: string;
+  /** Dark contrast band in both themes (see `.force-dark` in styles.css). */
+  @Input() dark = false;
 
   get hasHeader(): boolean {
     return !!(this.eyebrow || this.title || this.subtitle || this.description);

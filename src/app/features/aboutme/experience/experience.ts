@@ -15,6 +15,10 @@ interface TimelineItem {
   /** Picks the work-mode icon. */
   workMode: 'remote' | 'hybrid' | 'onsite';
   current: boolean;
+  /** Shown when the company has no logo: "EL Gameya" -> "EG". */
+  initials: string;
+  /** Description lines; more than one line is shown as a list of points. */
+  points: string[];
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -47,6 +51,8 @@ export class Experiences {
         field: titleCase(exp.field),
         workMode: /remote/i.test(exp.locationType) ? 'remote' : /hybrid/i.test(exp.locationType) ? 'hybrid' : 'onsite',
         current,
+        points: exp.description.split('\n').map((l) => l.replace(/^[-•*]\s*/, '').trim()).filter(Boolean),
+        initials: exp.company.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(''),
       };
     });
 

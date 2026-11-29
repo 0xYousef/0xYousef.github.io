@@ -22,7 +22,7 @@ export class NotFound {
     // Other pages don't set a title, so put the normal one back when leaving.
     const title = inject(Title);
     const previous = title.getTitle();
-    title.setTitle('Page not found · Yousef Mohamed Portfolio');
+    title.setTitle(`Page not found · ${previous}`);
     inject(DestroyRef).onDestroy(() => title.setTitle(previous));
   }
 

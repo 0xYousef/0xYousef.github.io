@@ -13,7 +13,9 @@
         <app-explore-servieces class="section-content" [services]="callMetaService.services"/>
     </app-section-layout>
 
-    <app-section-layout eyebrow="Writing & projects" subtitle="Explore the Blog">
-        <app-explore-blogs class="section-content"/>
-    </app-section-layout>
+    @if (hasPosts) {
+        <app-section-layout eyebrow="Writing & projects" subtitle="Explore the Blog">
+            <app-explore-blogs class="section-content"/>
+        </app-section-layout>
+    }
 </app-page-layout>

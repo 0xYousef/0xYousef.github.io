@@ -1,31 +1,35 @@
-<footer class="spotlight relative isolate overflow-hidden bg-footer text-center text-fg">
+<footer class="spotlight relative isolate overflow-hidden bg-footer text-fg">
   <div class="h-px bg-linear-to-r from-transparent via-brand to-transparent" aria-hidden="true"></div>
 
-  <div class="flex flex-col items-center gap-5 px-6 pt-12 pb-32 max-[600px]:pb-28">
-    <p class="eyebrow text-accent-soft">Let's connect</p>
+  <!-- One compact row on desktop; stacks on phones. Bottom padding keeps it clear of the floating dock. -->
+  <div
+    class="mx-auto flex max-w-[1100px] items-center justify-between gap-8 px-6 pt-11 pb-28 max-[900px]:flex-col max-[900px]:gap-5 max-[900px]:pt-9 max-[900px]:text-center"
+  >
+    <div>
+      <p class="eyebrow text-[12px] text-accent-soft">Let's connect</p>
+      <p class="mt-1.5 text-[14px] text-muted">
+        &copy; {{ year }} <span class="text-fg-3">{{ userInfo.name }}</span> &middot; {{ userInfo.title }}
+      </p>
+    </div>
 
-    <app-accounts [accounts]="accounts" />
+    <app-accounts class="[&_a]:size-11! [&_img]:size-9! [&>div]:my-0!" [accounts]="accounts" />
 
-    <ul class="m-0 flex list-none flex-col items-center gap-3 p-0 text-[16px] max-[600px]:text-[15px]">
+    <ul class="m-0 flex list-none flex-wrap items-center justify-center gap-x-6 gap-y-2.5 p-0 text-[15px]">
       <li>
         <a
           [href]="'mailto:' + userInfo.email"
-          class="inline-flex items-center gap-2.5 break-all text-fg-3 no-underline transition-colors hover:text-accent"
+          class="inline-flex items-center gap-2 break-all text-fg-3 no-underline transition-colors hover:text-accent"
         >
-          <img class="icon-mono size-6 shrink-0" [src]="emailIcon | image: 28" alt="" />
+          <img class="icon-mono size-5 shrink-0" [src]="emailIcon | image: 24" alt="" />
           {{ userInfo.email }}
         </a>
       </li>
       <li>
-        <a [href]="phoneHref" class="inline-flex items-center gap-2.5 text-fg-3 no-underline transition-colors hover:text-accent">
-          <img class="icon-mono size-6 shrink-0" [src]="phoneIcon | image: 28" alt="" />
+        <a [href]="phoneHref" class="inline-flex items-center gap-2 text-fg-3 no-underline transition-colors hover:text-accent">
+          <img class="icon-mono size-5 shrink-0" [src]="phoneIcon | image: 24" alt="" />
           {{ userInfo.phone }}
         </a>
       </li>
     </ul>
-
-    <p class="mt-3 w-full max-w-[560px] border-t border-line pt-6 text-[14px] text-muted">
-      &copy; {{ year }} <span class="text-fg-3">{{ userInfo.name }}</span> &middot; {{ userInfo.title }}
-    </p>
   </div>
 </footer>
