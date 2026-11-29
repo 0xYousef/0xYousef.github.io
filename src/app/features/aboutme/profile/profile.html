@@ -1,11 +1,9 @@
 <div class="mx-auto flex max-w-[1100px] flex-row flex-wrap items-center gap-12 max-[900px]:flex-col max-[900px]:gap-8 max-[900px]:text-center">
   <div class="flex flex-[2] flex-col justify-center text-left max-[900px]:items-center">
-    <p class="mb-6 text-[17px] leading-[1.8] text-fg-4 max-[900px]:text-center max-[500px]:px-2.5 max-[500px]:text-[16px]">
-      Hello! I’m <strong class="text-fg">Yousef Mohamed</strong>, a passionate software engineer specializing in
-      backend, testing, and full-stack development.<br />
-      I enjoy designing scalable systems, building clean APIs, and developing automated testing frameworks that
-      ensure performance and reliability.
-    </p>
+    @if (user.about) {
+      <!-- Greeting + name, then the bio from MongoDB user-info.about -->
+      <p class="mb-6 text-[17px] leading-[1.8] whitespace-pre-line text-fg-4 max-[900px]:text-center max-[500px]:px-2.5 max-[500px]:text-[16px]">Hello! I’m <strong class="text-fg">{{ user.name }}</strong>, {{ user.about }}</p>
+    }
 
     <dl class="grid w-full grid-cols-[1.6fr_1fr_1fr] gap-3 max-[1100px]:grid-cols-2 max-[1100px]:*:first:col-span-2 max-[700px]:grid-cols-1 max-[700px]:*:first:col-span-1">
       @for (info of personalInfo; track info.label) {

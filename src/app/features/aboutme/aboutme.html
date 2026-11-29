@@ -1,29 +1,26 @@
 <app-page-layout>
-   
-   <app-section-layout eyebrow="Get to know me" title="About Me">
-        <app-profile class="section-content"/>
-    </app-section-layout>
+  <!-- Light and dark sections alternate; every section is numbered. -->
+  <app-section-layout eyebrow="Get to know me" title="About Me">
+    <app-profile class="section-content" />
+  </app-section-layout>
 
-   <app-section-layout eyebrow="Career" subtitle="Experience">
-        <app-experience class="section-content" [experiences]="callAboutService.getExperience"/>
-    </app-section-layout>
-    <app-section-layout eyebrow="Background" subtitle="Education">
-        <app-education class="section-content" [education]="callAboutService.getEducation"/>
-   </app-section-layout>
- 
-    <app-section-layout eyebrow="Credentials" subtitle="Certificates">
-        <app-certifications class="section-content" [certifications]="callAboutService.getcertifactes"/>
-    </app-section-layout>
+  <app-section-layout eyebrow="Career" subtitle="Experience" [dark]="true">
+    <app-experience class="section-content" [experiences]="callAboutService.getExperience" />
+  </app-section-layout>
 
-    <app-section-layout eyebrow="Toolbox" subtitle="Skills">
-        <app-skills class="section-content" [skills]="callAboutService.getSkills"/>
-   </app-section-layout>
-   
-    <app-section-layout eyebrow="Community" subtitle="Volunteering">
-        <app-volunteers class="section-content" [volunteers]="callAboutService.getVolunteers"/>
-    </app-section-layout>
-  
-   
+  <app-section-layout eyebrow="Background" subtitle="Education">
+    <app-education class="section-content" [education]="callAboutService.getEducation" />
+  </app-section-layout>
 
+  <app-section-layout eyebrow="Credentials" subtitle="Certificates" [dark]="true">
+    <app-certifications class="section-content" [certifications]="callAboutService.getcertifactes" />
+  </app-section-layout>
 
+  <app-section-layout eyebrow="Toolbox" subtitle="Skills">
+    <app-skills class="section-content" [skills]="callAboutService.getSkills" />
+  </app-section-layout>
+
+  <app-section-layout eyebrow="Community" subtitle="Volunteering" [dark]="true">
+    <app-volunteers class="section-content" [volunteers]="callAboutService.getVolunteers" />
+  </app-section-layout>
 </app-page-layout>

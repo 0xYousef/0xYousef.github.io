@@ -1,9 +1,15 @@
 <app-page-layout>
-    <app-section-layout eyebrow="Writing & projects" title="Blogs"
-        description="Articles on what I learn and projects I have built. Pick a category to start.">
-        <app-explore-blogs class="section-content"/>
-    </app-section-layout>
+  <app-section-layout
+    eyebrow="Writing & projects"
+    title="Blogs"
+    description="Articles on what I learn and projects I have built. Pick a category to start."
+  >
+    <app-explore-blogs class="section-content" />
+  </app-section-layout>
+
+  @if (hasPosts) {
     <app-section-layout eyebrow="Fresh from the blog" subtitle="Recent Posts">
-    <app-recent-blogs class="section-content"/>
-        </app-section-layout>
+      <app-recent-blogs class="section-content" />
+    </app-section-layout>
+  }
 </app-page-layout>

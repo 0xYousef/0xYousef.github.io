@@ -1,5 +1,5 @@
 <nav
-  class="dock fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] left-1/2 z-1000 -translate-x-1/2 motion-safe:animate-dock-in max-[600px]:bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] max-[600px]:w-[calc(100%-1.5rem)] max-[600px]:max-w-[420px]"
+  class="dock fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] left-1/2 z-1000 -translate-x-1/2 motion-safe:animate-dock-in max-[600px]:bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] max-[600px]:w-[calc(100%-1.5rem)] max-[600px]:max-w-[340px]"
   aria-label="Main"
 >
   <ul
@@ -16,7 +16,9 @@
     @for (link of links; track link.path; let i = $index) {
       <li class="relative">
         <a
-          class="group flex w-[92px] flex-col items-center gap-1 rounded-full px-2 py-2 no-underline transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand max-[600px]:w-auto"
+          class="group flex w-[64px] items-center justify-center rounded-full py-3 no-underline transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand max-[600px]:w-auto"
+          [attr.aria-label]="link.label"
+          [attr.title]="link.label"
           [class]="i === activeIndex() ? 'text-accent' : 'text-muted-2 hover:text-fg'"
           [routerLink]="link.path"
           [attr.aria-current]="i === activeIndex() ? 'page' : null"
@@ -34,7 +36,6 @@
           >
             <path [attr.d]="link.icon" />
           </svg>
-          <span class="text-[11px] leading-none font-medium tracking-[0.3px]">{{ link.label }}</span>
         </a>
       </li>
     }

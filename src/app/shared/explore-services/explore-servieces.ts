@@ -8,5 +8,10 @@ import { ImagePipe } from '../pipes/asset.pipe';
   templateUrl: './explore-servieces.html',
 })
 export class ExploreServieces {
-  @Input({required:true}) services !: Service[];
+  items: Service[] = [];
+
+  /** Sorted by MongoDB `order`; services without one go last. */
+  @Input({ required: true }) set services(list: Service[]) {
+    this.items = [...(list ?? [])].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+  }
 }

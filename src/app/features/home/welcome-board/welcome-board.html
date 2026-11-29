@@ -4,7 +4,7 @@
 >
   <!-- Background: soft orange spotlight behind the photo + fading dot grid -->
   <div
-    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side_at_72%_42%,rgba(245,157,26,0.2),transparent)] max-[900px]:bg-[radial-gradient(closest-side_at_50%_22%,rgba(245,157,26,0.2),transparent)]"
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side_at_72%_42%,rgba(16,185,129,0.16),transparent)] max-[900px]:bg-[radial-gradient(closest-side_at_50%_22%,rgba(16,185,129,0.16),transparent)]"
     aria-hidden="true"
   ></div>
   <div
@@ -19,11 +19,11 @@
     <div class="relative order-2 flex justify-center max-[900px]:order-1">
       <div class="relative size-[340px] motion-safe:animate-rise max-[600px]:size-[230px]">
         <div
-          class="absolute -inset-[5px] rounded-full bg-[conic-gradient(from_0deg,#f59d1a,#ffc75f,#ff9503,rgba(245,157,26,0.05)_70%,#f59d1a)] motion-safe:animate-spin-slow"
+          class="absolute -inset-[5px] rounded-full bg-[conic-gradient(from_0deg,#10b981,#6ee7b7,#059669,rgba(16,185,129,0.05)_70%,#10b981)] motion-safe:animate-spin-slow"
           aria-hidden="true"
         ></div>
         <div
-          class="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_35%,var(--plate-1),var(--plate-2))] shadow-[0_0_60px_rgba(245,157,26,0.35)]"
+          class="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_35%,var(--plate-1),var(--plate-2))] shadow-[0_0_60px_rgba(16,185,129,0.35)]"
         >
           <img
             class="size-full object-cover"
@@ -65,22 +65,24 @@
         {{ userInfo.title }}
       </h2>
 
-      <p
-        class="mt-5 max-w-[520px] text-[16px] leading-[1.7] text-muted motion-safe:animate-rise motion-safe:[animation-delay:260ms] max-[600px]:text-[15px]"
-      >
-        {{ tagline }}
-      </p>
+      @if (userInfo.tagline) {
+        <p class="mt-5 max-w-[520px] text-[16px] leading-[1.7] text-muted motion-safe:animate-rise motion-safe:[animation-delay:260ms] max-[600px]:text-[15px]">
+          {{ userInfo.tagline }}
+        </p>
+      }
 
+      @if (userInfo.specialties?.length) {
       <ul
         class="mt-5 flex list-none flex-wrap gap-2 p-0 motion-safe:animate-rise motion-safe:[animation-delay:320ms] max-[900px]:justify-center"
         aria-label="Specialties"
       >
-        @for (item of specialties; track item) {
+        @for (item of userInfo.specialties ?? []; track item) {
           <li class="rounded-full border border-fg/10 bg-fg/5 px-3.5 py-1 text-[13px] text-fg-3">
             {{ item }}
           </li>
         }
       </ul>
+      }
 
       <!-- Actions + socials on one row -->
       <div
@@ -107,8 +109,9 @@
   </div>
 
   <!-- Stats: centred strip under both columns -->
+  @if (stats.length) {
   <dl
-    class="mx-auto mt-14 grid w-full max-w-[760px] grid-cols-3 divide-x card divide-line motion-safe:animate-rise motion-safe:[animation-delay:440ms] max-[900px]:mt-10 max-[480px]:max-w-[340px]"
+    class="mx-auto mt-14 grid w-full max-w-[760px] auto-cols-fr grid-flow-col divide-x card divide-line motion-safe:animate-rise motion-safe:[animation-delay:440ms] max-[900px]:mt-10 max-[480px]:max-w-[340px]"
   >
     @for (stat of stats; track stat.label) {
       <div class="group flex flex-col-reverse items-center gap-1 px-4 py-5 text-center max-[480px]:px-1.5 max-[480px]:py-4">
@@ -129,4 +132,5 @@
       </div>
     }
   </dl>
+  }
 </section>

@@ -2,7 +2,16 @@
   class="relative isolate flex w-full flex-col items-center gap-2.5 overflow-hidden bg-page px-[1%] text-center text-fg"
   [class]="hasHeader ? 'py-16 max-[600px]:py-12' : ''"
   [class.spotlight]="!!title"
+  [class.force-dark]="dark"
 >
+  @if (dark) {
+    <!-- Depth for the dark band: a warm glow from the top and orange hairlines on the edges. -->
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,rgba(245,157,26,0.16),transparent)]"></div>
+      <div class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand/60 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-brand/30 to-transparent"></div>
+    </div>
+  }
   @if (hasHeader) {
     <header class="mb-6 flex max-w-[680px] flex-col items-center px-4" appReveal>
       @if (eyebrow) {

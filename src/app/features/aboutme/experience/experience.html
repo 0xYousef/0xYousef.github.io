@@ -45,26 +45,35 @@
         <!-- Card -->
         <article class="card card-hover ml-10 overflow-hidden max-[700px]:ml-0">
           <header class="flex items-start gap-4 border-b border-line p-6 max-[480px]:p-5">
-            <img
-              class="size-14 shrink-0 rounded-xl border border-line bg-white object-contain p-1.5"
-              [src]="item.exp.image | image: 64"
-              [alt]="item.exp.company.name + ' logo'"
-              loading="lazy"
-            />
+            @if (item.exp.image) {
+              <img
+                class="size-14 shrink-0 rounded-xl border border-line bg-white object-contain p-1.5"
+                [src]="item.exp.image | image: 64"
+                [alt]="item.exp.company.name + ' logo'"
+                loading="lazy"
+              />
+            } @else {
+              <!-- No logo in MongoDB yet: company initials -->
+              <span class="grid size-14 shrink-0 place-items-center rounded-xl border border-brand/25 bg-brand/10 text-[18px] font-bold text-accent" aria-hidden="true">{{ item.initials }}</span>
+            }
             <div class="min-w-0 flex-1">
               <h4 class="text-[20px] leading-snug font-bold text-fg max-[480px]:text-[18px]">{{ item.exp.title }}</h4>
-              <a
-                class="mt-1 inline-flex items-center gap-1.5 text-[15px] font-medium text-accent no-underline hover:underline"
-                [href]="item.exp.company.link"
-                target="_blank"
-                rel="noopener"
-              >
-                {{ item.exp.company.name }}
-                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-                </svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
+              @if (item.exp.company.link) {
+                <a
+                  class="mt-1 inline-flex items-center gap-1.5 text-[15px] font-medium text-accent no-underline hover:underline"
+                  [href]="item.exp.company.link"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {{ item.exp.company.name }}
+                  <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                  </svg>
+                  <span class="sr-only">(opens in a new tab)</span>
+                </a>
+              } @else {
+                <p class="mt-1 text-[15px] font-medium text-accent">{{ item.exp.company.name }}</p>
+              }
             </div>
           </header>
 
@@ -104,7 +113,18 @@
               </p>
             }
 
-            <p class="mt-4 text-[15px] leading-[1.75] text-fg-4">{{ item.exp.description }}</p>
+            @if (item.points.length > 1) {
+              <ul class="m-0 mt-4 grid list-none gap-2 p-0" aria-label="Responsibilities">
+                @for (point of item.points; track point) {
+                  <li class="flex items-start gap-2.5 text-[15px] leading-[1.6] text-fg-4">
+                    <svg class="mt-1 size-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    {{ point }}
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="mt-4 text-[15px] leading-[1.75] text-fg-4">{{ item.exp.description }}</p>
+            }
           </div>
         </article>
       </li>

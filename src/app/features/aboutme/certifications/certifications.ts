@@ -1,25 +1,24 @@
 import { Component, Input } from '@angular/core';
-import { Certification } from "../../../models/aboutme.model";
+import { Certification } from '../../../models/aboutme.model';
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
 @Component({
   selector: 'app-certifications',
   imports: [],
-  standalone: true,
   templateUrl: './certifications.html',
 })
 export class Certifications {
-  @Input({required:true}) certifications !: Certification[];
+  /** Newest first, by the "Mon YYYY" issue date. */
+  sorted: Certification[] = [];
 
-  // Placeholder rows that were hard-coded in the template.
-  private readonly placeholders: Certification[] = Array.from({ length: 4 }, () => ({
-    title: 'ISTQB',
-    company: 'ISTQB Foundation',
-    description: '',
-    image: '',
-    issued: '3-11-2022',
-    link: '#',
-  }));
-
-  get allCertificates(): Certification[] {
-    return [...this.certifications, ...this.placeholders];
+  @Input({ required: true }) set certifications(list: Certification[]) {
+    this.sorted = [...(list ?? [])].sort((a, b) => issuedKey(b.issued) - issuedKey(a.issued));
   }
+}
+
+/** "Sep 2026" -> 2026 * 12 + 8; unknown formats sort last. */
+function issuedKey(text: string): number {
+  const m = /([a-z]{3})[a-z]*\.?\s+(\d{4})/i.exec(text ?? '');
+  return m ? Number(m[2]) * 12 + Math.max(0, MONTHS.indexOf(m[1].toLowerCase())) : 0;
 }

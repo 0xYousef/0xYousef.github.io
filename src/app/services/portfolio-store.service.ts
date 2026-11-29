@@ -56,6 +56,7 @@ export class PortfolioStore {
     try {
       this.current = { ...EMPTY, ...(await firstValueFrom(this.http.get<Portfolio>(`${environment.apiUrl}/portfolio`).pipe(timeout(15000)))) };
       this.updateTabIcon(this.current.personal.image);
+      if (this.current.personal.name) this.document.title = `${this.current.personal.name} Portfolio`;
     } catch (err) {
       this.failed = true;
       console.error('Could not load portfolio data from the API', err);

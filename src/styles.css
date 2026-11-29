@@ -17,7 +17,9 @@
   --footer-tone: #e6ddd0;
 }
 
-:root {
+/* `.force-dark` keeps a block dark in either theme (e.g. the Experience band). */
+:root,
+.force-dark {
   color-scheme: dark;
   /* Surfaces, from back to front. Each layer is a visible step lighter. */
   --page: #0b0b0c; /* base sections */
@@ -484,5 +486,9 @@ html.theme-switch *::after {
 /* Every other section sits on a slightly different tone, so the page has rhythm. */
 app-section-layout:nth-of-type(even) > section {
   background-color: var(--band);
+}
+/* A dark band is a step deeper than the dark page, so it still stands out in the dark theme. */
+app-section-layout > section.force-dark {
+  background-color: #050506;
 }
 

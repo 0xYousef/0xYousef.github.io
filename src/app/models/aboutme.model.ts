@@ -5,6 +5,8 @@ export interface Certification {
   image: string;
   issued: string;
   link: string;
+  /** Shown on the card, e.g. "Credential ID 260824034". */
+  credentialId?: string;
 }
 export interface Education {
   university: string;
@@ -39,7 +41,11 @@ export interface Experience {
 
 export interface Skill {
   title: string;
+  /** Cloudinary link; empty shows the skill's initials instead. */
   icon: string;
+  /** Group heading, e.g. "Testing & QA". The group with the lowest `order` comes first. */
+  category?: string;
+  order?: number;
 }
 export interface Volunteer {
   title: string;

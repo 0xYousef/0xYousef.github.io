@@ -15,7 +15,7 @@
     <h1 class="m-0 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.12] font-bold tracking-[-0.02em] text-fg">{{ blog.title }}</h1>
     <p class="max-w-[720px] text-[17px] leading-[1.7] text-muted">{{ blog.description }}</p>
     @if (blog.link) {
-      <a class="btn-primary btn-sm w-fit" [href]="blog.link" target="_blank" rel="noopener">View project<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="btn-primary btn-sm w-fit" [href]="blog.link" target="_blank" rel="noopener">{{ blog.postType === 'project' ? 'View project' : 'Read original' }}<span class="sr-only"> (opens in a new tab)</span></a>
     }
 
     <div class="flex flex-wrap gap-2">
@@ -34,17 +34,49 @@
   class="flex items-start justify-between gap-[60px] bg-page px-[10%] py-12 max-[600px]:px-5 max-[900px]:w-full max-[900px]:flex-col max-[900px]:justify-center max-[900px]:gap-10"
 >
   <article
-    class="flex flex-3 flex-col gap-5 leading-[1.6] text-fg-3 max-[900px]:mx-auto max-[900px]:my-2.5 max-[900px]:w-full"
+    class="flex min-w-0 flex-3 flex-col gap-5 leading-[1.6] text-fg-3 max-[900px]:mx-auto max-[900px]:my-2.5 max-[900px]:w-full"
   >
+    @if (toc.length > 1) {
+      <!-- Phones: the side panel is hidden, so the contents fold out above the post -->
+      <details class="card group/toc hidden p-0 max-[900px]:block">
+        <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 [&::-webkit-details-marker]:hidden">
+          <span class="eyebrow">Contents</span>
+          <svg class="size-4 text-accent transition-transform group-open/toc:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <ol class="m-0 max-h-[60vh] list-none overflow-y-auto border-t border-line px-5 py-3">
+          @for (entry of toc; track entry.id; let i = $index) {
+            <li>
+              <button class="flex w-full cursor-pointer gap-2.5 border-none bg-transparent py-1.5 text-left font-sans text-[14px] font-medium text-fg-3 hover:text-accent" type="button" (click)="scrollTo(entry.id)">
+                <span class="w-5 shrink-0 text-faint tabular-nums">{{ i + 1 }}.</span>{{ entry.text }}
+              </button>
+              @if (entry.children.length) {
+                <ol class="m-0 mb-1 ml-[30px] list-none border-l border-line pl-3">
+                  @for (child of entry.children; track child.id) {
+                    <li>
+                      <button class="w-full cursor-pointer border-none bg-transparent py-1 text-left font-sans text-[13px] text-muted hover:text-accent" type="button" (click)="scrollTo(child.id)">{{ child.text }}</button>
+                    </li>
+                  }
+                </ol>
+              }
+            </li>
+          }
+        </ol>
+      </details>
+    }
+
     @if (loading) {
       <p class="text-[18px] text-fg-3">Loading content...</p>
     } @else {
       @for (section of sections; track $index) {
         @switch (section.type) {
           @case ('heading') {
-            <h2 class="mt-8 scroll-mt-[100px] text-[26px] leading-tight font-bold text-fg before:mb-3 before:block before:h-[3px] before:w-8 before:rounded-full before:bg-brand" [id]="section.id">
-              {{ section.text }}
-            </h2>
+            @if (section.level === 1) {
+              <h2 class="mt-8 scroll-mt-[100px] text-[26px] leading-tight font-bold text-fg before:mb-3 before:block before:h-[3px] before:w-8 before:rounded-full before:bg-brand" [id]="section.id">
+                {{ section.text }}
+              </h2>
+            } @else {
+              <h3 class="mt-4 scroll-mt-[100px] text-[20px] leading-snug font-semibold text-fg" [id]="section.id">{{ section.text }}</h3>
+            }
           }
           @case ('p') {
             <p class="text-[17px] leading-[1.8] text-fg-4">{{ section.text }}</p>
@@ -103,7 +135,7 @@
           @case ('image') {
             <figure>
               <img
-                class="mx-auto my-2.5 block w-4/5 max-w-[90%] rounded-2xl border border-fg/10 max-[900px]:w-full max-[900px]:max-w-full"
+                class="mx-auto my-2.5 block h-auto max-h-[460px] w-auto max-w-full rounded-2xl border border-fg/10 object-contain max-[600px]:max-h-[300px]"
                 [src]="section.url | image: 900"
                 [alt]="section.caption || ''"
                 loading="lazy"
@@ -122,7 +154,7 @@
     }
   </article>
 
-  <aside class="sticky top-[100px] flex flex-1 flex-col gap-5 self-start max-[900px]:hidden">
+  <aside class="sticky top-[100px] flex w-[290px] shrink-0 flex-col gap-5 self-start max-[900px]:hidden">
     <button
       class="form-field flex cursor-pointer items-center justify-between py-2.5 text-left text-[14px] text-subtle hover:border-brand/50 hover:text-fg"
       type="button"
@@ -132,17 +164,49 @@
       <svg class="size-[18px] text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
     </button>
 
-    <nav class="card flex flex-col gap-2.5 p-5" aria-label="Contents">
-      <p class="eyebrow mb-1">Contents</p>
-      @for (heading of headings; track heading.id) {
-        <button
-          class="cursor-pointer border-none bg-transparent text-left font-sans text-[14px] text-fg-3 hover:text-accent"
-          type="button"
-          (click)="scrollTo(heading.id)"
-        >
-          {{ heading.text }}
-        </button>
-      } @empty {
+    <nav class="card flex max-h-[calc(100vh-190px)] flex-col p-5 pr-2" aria-label="Contents">
+      <p class="eyebrow mb-3">Contents</p>
+      @if (toc.length) {
+        <ol #tocList class="relative m-0 list-none overflow-y-auto p-0 pr-3 [scrollbar-width:thin]">
+          @for (entry of toc; track entry.id; let i = $index) {
+            @let open = entry.id === activeGroupId;
+            <li>
+              <button
+                class="flex w-full cursor-pointer items-start gap-2.5 rounded-lg border-none bg-transparent px-2 py-1.5 text-left font-sans text-[14px] leading-snug transition-colors"
+                [class]="open ? 'bg-brand/10 font-semibold text-accent' : 'text-fg-3 hover:text-accent'"
+                type="button"
+                [attr.data-toc]="entry.id"
+                [attr.aria-current]="activeId === entry.id ? 'location' : null"
+                (click)="scrollTo(entry.id)"
+              >
+                <span class="w-5 shrink-0 tabular-nums" [class]="open ? 'text-accent' : 'text-faint'">{{ i + 1 }}.</span>
+                <span class="flex-1">{{ entry.text }}</span>
+                @if (entry.children.length && !open) {
+                  <span class="mt-px rounded-full bg-fg/[0.06] px-1.5 text-[11px] font-normal text-subtle tabular-nums" aria-label="subsections">{{ entry.children.length }}</span>
+                }
+              </button>
+              @if (open && entry.children.length) {
+                <ol class="m-0 mt-1 mb-2 ml-[18px] list-none border-l border-line py-0.5 pl-0">
+                  @for (child of entry.children; track child.id) {
+                    <li>
+                      <button
+                        class="-ml-px block w-full cursor-pointer border-y-0 border-r-0 border-l-2 bg-transparent py-1 pr-1 pl-3.5 text-left font-sans text-[13px] leading-snug transition-colors"
+                        [class]="activeId === child.id ? 'border-brand font-medium text-fg' : 'border-transparent text-muted hover:text-fg'"
+                        type="button"
+                        [attr.data-toc]="child.id"
+                        [attr.aria-current]="activeId === child.id ? 'location' : null"
+                        (click)="scrollTo(child.id)"
+                      >
+                        {{ child.text }}
+                      </button>
+                    </li>
+                  }
+                </ol>
+              }
+            </li>
+          }
+        </ol>
+      } @else {
         <p class="text-[14px] text-faint">No sections</p>
       }
     </nav>
